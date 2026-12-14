@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://nlpqfxvrkybpsnphnnzv.supabase.co";
 
 // Мына жерге Supabase Publishable Key қой
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_СЕНІҢ_НАҚТЫ_КІЛТІҢ";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
