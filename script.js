@@ -1,13 +1,22 @@
-let totalIncome = 0;
-let totalExpense = 0;
-
-let operations = [];
+let operations = JSON.parse(localStorage.getItem("bizcontrol_operations") || "[]");
 
 function formatMoney(amount) {
   return amount.toLocaleString("ru-RU") + " ₸";
 }
 
+function saveOperations() {
+  localStorage.setItem("bizcontrol_operations", JSON.stringify(operations));
+}
+
 function updateDashboard() {
+  const totalIncome = operations
+    .filter(op => op.type === "income")
+    .reduce((sum, op) => sum + op.amount, 0);
+
+  const totalExpense = operations
+    .filter(op => op.type === "expense")
+    .reduce((sum, op) => sum + op.amount, 0);
+
   const balance = totalIncome - totalExpense;
 
   document.getElementById("balance").textContent = formatMoney(balance);
@@ -22,49 +31,47 @@ function updateDashboard() {
     return;
   }
 
-  table.innerHTML = operations.map(operation => `
+  table.innerHTML = operations.map(op => `
     <tr>
-      <td>${operation.name}</td>
-      <td>${operation.type === "income" ? "Кіріс" : "Шығыс"}</td>
-      <td style="color:${operation.type === "income" ? "#35c98a" : "#ff7417"}">
-        ${operation.type === "income" ? "+" : "-"}${formatMoney(operation.amount)}
+      <td>${escapeHTML(op.name)}</td>
+      <td>${op.type === "income" ? "Кіріс" : "Шығыс"}</td>
+      <td style="color:${op.type === "income" ? "#35c98a" : "#ff7417"}">
+        ${op.type === "income" ? "+" : "-"}${formatMoney(op.amount)}
       </td>
     </tr>
   `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
 function addOperation() {
   const name = prompt("Операция атауын енгіз:");
   if (!name || !name.trim()) return;
 
-  const type = prompt("Түрін таңда:\n1 — Кіріс\n2 — Шығыс");
-
-  if (type !== "1" && type !== "2") {
-    alert("1 немесе 2 енгіз!");
-    return;
-  }
+  const type = prompt("1 — Кіріс\n2 — Шығыс");
+  if (type !== "1" && type !== "2") return;
 
   const amount = Number(prompt("Сомасын теңгемен енгіз:"));
-
   if (!Number.isFinite(amount) || amount <= 0) {
-    alert("Дұрыс соманы енгіз!");
+    alert("Соманы дұрыс енгіз!");
     return;
   }
 
-  const operation = {
+  operations.unshift({
     name: name.trim(),
     type: type === "1" ? "income" : "expense",
     amount: amount
-  };
+  });
 
-  operations.unshift(operation);
-
-  if (operation.type === "income") {
-    totalIncome += amount;
-  } else {
-    totalExpense += amount;
-  }
-
+  saveOperations();
   updateDashboard();
 }
 
