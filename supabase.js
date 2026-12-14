@@ -1,254 +1,126 @@
 const SUPABASE_URL = "https://nlpqfxvrkybpsnphnnzv.supabase.co";
 
-sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F
-sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F
+// ОСЫ ЖЕРГЕ ӨЗІҢНІҢ НАҚТЫ PUBLISHABLE KEY КІЛТІҢДІ ҚОЙ
+const SUPABASE_KEY = "sb_publishable_ӨЗІҢНІҢ_КІЛТІҢ";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const authStyle = document.createElement("style");
-authStyle.textContent = `
-.auth-screen {
-  position:fixed; inset:0; z-index:9999;
-  background:#090b10; display:flex;
-  align-items:center; justify-content:center;
-  padding:20px; overflow:auto;
-}
-.auth-box {
-  width:100%; max-width:430px;
-  background:#11151e; border:1px solid #252c39;
-  border-radius:20px; padding:30px;
-}
-.auth-logo {
-  font-size:27px; font-weight:900;
-  text-align:center; margin-bottom:10px;
-}
-.auth-logo span {color:#8b7cff}
-.auth-sub {
-  color:#8791a3; text-align:center;
-  font-size:13px; margin-bottom:25px;
-}
-.auth-tabs {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:8px; margin-bottom:20px;
-}
-.auth-tab {
-  padding:12px; border:1px solid #252c39;
-  background:#171d28; color:#8791a3;
-  border-radius:9px; cursor:pointer;
-}
-.auth-tab.active {
-  background:#343052; color:white;
-  border-color:#8b7cff;
-}
-.auth-box input {
-  width:100%; padding:13px;
-  background:#090b10; color:white;
-  border:1px solid #252c39;
-  border-radius:9px; margin:8px 0 15px;
-  outline:none;
-}
-.auth-box label {font-size:12px;color:#8791a3}
-.auth-submit {
-  width:100%; padding:14px;
-  border:0; border-radius:9px;
-  background:#8b7cff; color:white;
-  font-weight:bold; cursor:pointer;
-}
-.auth-switch {
-  text-align:center; color:#8791a3;
-  font-size:12px; margin-top:20px;
-}
-.auth-switch span {
-  color:#a99cff; cursor:pointer;
-}
-.auth-error {
-  color:#ff7777; font-size:12px;
-  margin:12px 0; line-height:1.5;
-}
-.auth-screen[hidden] {display:none}
-`;
-document.head.appendChild(authStyle);
+// AUTH SCREEN
+const authHTML = `
+<div id="auth-screen" style="
+position:fixed;inset:0;z-index:99999;
+background:#090b10;color:white;
+display:flex;align-items:center;justify-content:center;
+font-family:Arial,sans-serif;padding:20px;">
+  <div style="
+  width:100%;max-width:420px;
+  background:#151922;padding:30px;
+  border-radius:18px;">
+    <h1 style="color:#ff7a18;text-align:center">
+      BIZZCONTROL
+    </h1>
+    <h2 id="auth-title">Қош келдіңіз!</h2>
 
-let selectedRole = "owner";
-let authMode = "login";
-let currentUser = null;
-
-const authScreen = document.createElement("div");
-authScreen.className = "auth-screen";
-authScreen.innerHTML = `
-<div class="auth-box">
-  <div class="auth-logo">BIZZ<span>CONTROL</span></div>
-  <div class="auth-sub">BUSINESS MANAGEMENT PLATFORM</div>
-
-  <div class="auth-tabs">
-    <button class="auth-tab active" data-role="owner">
-      Business Owner
-    </button>
-    <button class="auth-tab" data-role="client">
-      Client
-    </button>
-  </div>
-
-  <h2 id="authHeading" style="margin-bottom:8px;font-size:21px">
-    Қош келдіңіз!
-  </h2>
-  <p id="authDescription" class="auth-sub" style="text-align:left;margin-bottom:15px">
-    Аккаунтыңызға кіріңіз
-  </p>
-
-  <form id="authForm">
-    <div id="nameField" hidden>
-      <label>Аты-жөніңіз</label>
-      <input id="authName" placeholder="Атыңыз">
+    <div style="display:flex;gap:10px;margin-bottom:20px">
+      <button id="owner-btn">Бизнес иесі</button>
+      <button id="client-btn">Клиент</button>
     </div>
 
-    <div id="companyField" hidden>
-      <label>Компания атауы</label>
-      <input id="authCompany" placeholder="My Business">
-    </div>
+    <input id="auth-name" placeholder="Атыңыз"
+      style="display:none;width:100%;padding:13px;margin:7px 0;box-sizing:border-box">
 
-    <label>Email</label>
-    <input id="authEmail" type="email"
-      placeholder="example@gmail.com" required>
+    <input id="auth-email" type="email" placeholder="Email"
+      style="width:100%;padding:13px;margin:7px 0;box-sizing:border-box">
 
-    <label>Құпиясөз</label>
-    <input id="authPassword" type="password"
-      placeholder="Кемінде 6 таңба" minlength="6" required>
+    <input id="auth-password" type="password" placeholder="Құпия сөз"
+      style="width:100%;padding:13px;margin:7px 0;box-sizing:border-box">
 
-    <div id="authError" class="auth-error"></div>
-
-    <button class="auth-submit" id="authSubmit" type="submit">
+    <button id="auth-submit" style="
+    width:100%;padding:14px;margin-top:12px;
+    background:#ff7a18;color:white;border:0;
+    border-radius:8px;font-weight:bold">
       Кіру
     </button>
-  </form>
 
-  <div class="auth-switch">
-    <span id="authSwitch">Аккаунтыңыз жоқ па? Тіркелу</span>
+    <p id="auth-switch" style="text-align:center;cursor:pointer">
+      Аккаунт жоқ па? Тіркелу
+    </p>
+    <p id="auth-message" style="color:#ff8b55"></p>
   </div>
 </div>
 `;
-document.body.appendChild(authScreen);
 
-const $ = id => document.getElementById(id);
+document.body.insertAdjacentHTML("beforeend", authHTML);
 
-function setAuthMode(mode) {
-  authMode = mode;
-  $("authHeading").textContent =
-    mode === "login" ? "Қош келдіңіз!" : "Аккаунт ашу";
+let selectedRole = "owner";
+let isSignup = false;
 
-  $("authDescription").textContent =
-    mode === "login"
-      ? "Аккаунтыңызға кіріңіз"
-      : "BIZZCONTROL жүйесіне тіркеліңіз";
+const authScreen = document.getElementById("auth-screen");
+const authMessage = document.getElementById("auth-message");
+const authName = document.getElementById("auth-name");
+const authTitle = document.getElementById("auth-title");
+const authSubmit = document.getElementById("auth-submit");
+const authSwitch = document.getElementById("auth-switch");
 
-  $("nameField").hidden = mode === "login";
-  $("companyField").hidden =
-    mode === "login" || selectedRole !== "owner";
+document.getElementById("owner-btn").onclick = () => {
+  selectedRole = "owner";
+  document.getElementById("owner-btn").style.background = "#ff7a18";
+  document.getElementById("client-btn").style.background = "#333";
+};
 
-  $("authSubmit").textContent =
-    mode === "login" ? "Кіру" : "Тіркелу";
+document.getElementById("client-btn").onclick = () => {
+  selectedRole = "client";
+  document.getElementById("client-btn").style.background = "#ff7a18";
+  document.getElementById("owner-btn").style.background = "#333";
+};
 
-  $("authSwitch").textContent =
-    mode === "login"
-      ? "Аккаунтыңыз жоқ па? Тіркелу"
-      : "Аккаунтыңыз бар ма? Кіру";
+authSwitch.onclick = () => {
+  isSignup = !isSignup;
+  authName.style.display = isSignup ? "block" : "none";
+  authTitle.textContent = isSignup ? "Тіркелу" : "Қош келдіңіз!";
+  authSubmit.textContent = isSignup ? "Тіркелу" : "Кіру";
+  authSwitch.textContent = isSignup
+    ? "Аккаунтыңыз бар ма? Кіру"
+    : "Аккаунт жоқ па? Тіркелу";
+  authMessage.textContent = "";
+};
 
-  $("authError").textContent = "";
-}
+authSubmit.onclick = async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const name = authName.value.trim();
 
-document.querySelectorAll(".auth-tab").forEach(button => {
-  button.addEventListener("click", () => {
-    selectedRole = button.dataset.role;
-
-    document.querySelectorAll(".auth-tab").forEach(b =>
-      b.classList.toggle("active", b === button)
-    );
-
-    $("companyField").hidden =
-      authMode === "login" || selectedRole !== "owner";
-  });
-});
-
-$("authSwitch").addEventListener("click", () => {
-  setAuthMode(authMode === "login" ? "signup" : "login");
-});
-
-function showOwnerDashboard() {
-  authScreen.hidden = true;
-  document.querySelector(".app").style.display = "flex";
-}
-
-function showClientDashboard() {
-  document.querySelector(".app").style.display = "none";
-  authScreen.hidden = false;
-
-  authScreen.querySelector(".auth-box").innerHTML = `
-    <div class="auth-logo">BIZZ<span>CONTROL</span></div>
-    <h2 style="margin:25px 0 12px">Клиент кабинеті</h2>
-    <p style="color:#8791a3;font-size:13px;margin-bottom:25px">
-      Қош келдіңіз, ${escapeHTML(currentUser?.user_metadata?.full_name || currentUser?.email || "Client")}
-    </p>
-    <p style="color:#8791a3;font-size:13px;margin-bottom:25px">
-      Қызметтер мен онлайн брондау бөлімі келесі кезеңде қосылады.
-    </p>
-    <button class="auth-submit" id="clientLogout">Шығу</button>
-  `;
-
-  $("clientLogout").onclick = logout;
-}
-
-async function logout() {
-  await supabaseClient.auth.signOut();
-  location.reload();
-}
-
-$("authForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  const name = $("authName").value.trim();
-  const company = $("authCompany").value.trim();
-
-  $("authError").textContent = "";
-  $("authSubmit").disabled = true;
-  $("authSubmit").textContent = "Күте тұрыңыз...";
+  authMessage.textContent = "Күте тұрыңыз...";
 
   try {
-    if (authMode === "signup") {
-      if (!name) throw new Error("Атыңызды енгізіңіз");
-
-      if (selectedRole === "owner" && !company) {
-        throw new Error("Компания атауын енгізіңіз");
-      }
-
-      const { data, error } =
-        await supabaseClient.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: name,
-              role: selectedRole,
-              company_name: company
-            }
-          }
-        });
-
-      if (error) throw error;
-
-      if (!data.session) {
-        $("authError").style.color = "#35d49a";
-        $("authError").textContent =
-          "Тіркелу сәтті! Email поштаңызды растаңыз, содан кейін кіріңіз.";
+    if (isSignup) {
+      if (!name) {
+        authMessage.textContent = "Атыңызды енгізіңіз";
         return;
       }
 
-      currentUser = data.user;
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            name,
+            role: selectedRole
+          }
+        }
+      });
 
+      if (error) throw error;
+
+      if (data.session) {
+        await showDashboard(data.session.user);
+      } else {
+        authMessage.textContent =
+          "Поштаңызды тексеріп, тіркелуді растаңыз.";
+      }
     } else {
       const { data, error } =
         await supabaseClient.auth.signInWithPassword({
@@ -257,51 +129,58 @@ $("authForm").addEventListener("submit", async event => {
         });
 
       if (error) throw error;
-      currentUser = data.user;
+
+      await showDashboard(data.user);
     }
-
-    await openUserAccount();
-
   } catch (error) {
-    $("authError").textContent = error.message;
-  } finally {
-    $("authSubmit").disabled = false;
-    $("authSubmit").textContent =
-      authMode === "login" ? "Кіру" : "Тіркелу";
+    authMessage.textContent = error.message;
   }
-});
+};
 
-async function openUserAccount() {
-  if (!currentUser) return;
+async function showDashboard(user) {
+  const role = user.user_metadata?.role;
 
-  const role = currentUser.user_metadata?.role;
+  authScreen.remove();
 
-  if (role === "client") {
-    showClientDashboard();
-  } else if (role === "owner") {
-    showOwnerDashboard();
+  if (role === "owner") {
+    const app = document.querySelector(".app");
+    if (app) app.style.display = "block";
   } else {
-    await supabaseClient.auth.signOut();
-    throw new Error("Аккаунт түрі анықталмады.");
+    document.body.insertAdjacentHTML("beforeend", `
+      <div id="client-dashboard" style="
+      position:fixed;inset:0;background:#090b10;
+      color:white;padding:30px;font-family:Arial">
+        <h1>BIZZCONTROL CLIENT</h1>
+        <h2>Қош келдіңіз!</h2>
+        <p>${user.email}</p>
+        <button id="client-logout">Шығу</button>
+      </div>
+    `);
+
+    document.getElementById("client-logout").onclick = logout;
   }
 }
 
-async function startBizzControl() {
-  document.querySelector(".app").style.display = "none";
-  authScreen.hidden = false;
+async function logout() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
 
+async function initAuth() {
   const { data, error } =
     await supabaseClient.auth.getSession();
 
   if (error) {
-    $("authError").textContent = error.message;
+    authMessage.textContent = error.message;
     return;
   }
 
   if (data.session) {
-    currentUser = data.session.user;
-    await openUserAccount();
+    await showDashboard(data.session.user);
+  } else {
+    const app = document.querySelector(".app");
+    if (app) app.style.display = "none";
   }
 }
 
-startBizzControl();
+initAuth();
