@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BIZZCONTROL — Business Management</title>
+
 <style>
-:root {
+:root{
   --bg:#090b10;
   --panel:#11151e;
   --panel2:#171d28;
@@ -16,62 +17,39 @@
   --green:#35d49a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button{cursor:pointer;font:inherit}
-.app{display:flex;min-height:100vh}
+.app{display:none;min-height:100vh}
 .sidebar{
-  width:250px;background:#0d1017;
-  border-right:1px solid var(--line);
-  padding:25px 17px;position:fixed;
-  height:100vh;display:flex;flex-direction:column;
+  width:250px;background:#0d1017;border-right:1px solid var(--line);
+  padding:25px 17px;position:fixed;height:100vh;
+  display:flex;flex-direction:column
 }
 .logo{font-size:23px;font-weight:900;letter-spacing:-1px;margin:5px 8px 35px}
 .logo span{color:var(--accent)}
-.section-label{
-  color:#687386;font-size:10px;font-weight:bold;
-  letter-spacing:1.5px;margin:18px 10px 10px
-}
+.section-label{color:#687386;font-size:10px;font-weight:bold;letter-spacing:1.5px;margin:18px 10px 10px}
 .nav-btn{
   width:100%;border:0;background:transparent;color:#a3adbd;
   padding:12px;border-radius:10px;text-align:left;
-  display:flex;gap:12px;align-items:center;margin:3px 0;
-  font-size:13px;transition:.2s
+  display:flex;gap:12px;align-items:center;margin:3px 0;font-size:13px
 }
-.nav-btn:hover,.nav-btn.active{
-  background:#24213a;color:white
-}
+.nav-btn:hover,.nav-btn.active{background:#24213a;color:white}
 .nav-btn.active{box-shadow:inset 3px 0 var(--accent)}
-.profile{
-  margin-top:auto;border-top:1px solid var(--line);
-  padding-top:17px;display:flex;align-items:center;gap:10px
-}
-.avatar{
-  width:37px;height:37px;border-radius:12px;
-  background:#343052;display:grid;place-items:center;font-weight:bold
-}
+.profile{margin-top:auto;border-top:1px solid var(--line);padding-top:17px;display:flex;align-items:center;gap:10px}
+.avatar{width:37px;height:37px;border-radius:12px;background:#343052;display:grid;place-items:center;font-weight:bold}
 .profile small{display:block;color:var(--muted);margin-top:4px}
 .main{margin-left:250px;width:calc(100% - 250px);padding:30px 35px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
 .topbar h2{font-size:23px}
 .top-actions{display:flex;gap:10px;align-items:center}
-.btn{
-  background:var(--accent);color:white;border:0;
-  padding:11px 16px;border-radius:9px;font-weight:600;
-  font-size:12px
-}
+.btn{background:var(--accent);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:600;font-size:12px}
 .btn:hover{opacity:.85}
 .btn.secondary{background:var(--panel2);border:1px solid var(--line)}
 .welcome{margin-bottom:27px}
 .welcome h1{font-size:28px;margin-bottom:8px}
 .welcome p,.muted{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;padding:19px;min-width:0
-}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
 .card-label{color:var(--muted);font-size:12px;margin-bottom:15px}
 .card-value{font-size:26px;font-weight:750}
 .change{font-size:11px;color:var(--green);margin-top:9px}
@@ -79,15 +57,8 @@ button{cursor:pointer;font:inherit}
 .panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .panel-title h3{font-size:15px}
 .panel-title span{font-size:11px;color:var(--muted)}
-.chart{
-  height:185px;display:flex;align-items:end;gap:12px;
-  padding-top:10px;border-bottom:1px solid var(--line)
-}
-.bar{
-  flex:1;border-radius:6px 6px 0 0;
-  background:linear-gradient(0deg,#6555d9,#9a8bff);
-  min-width:8px;opacity:.9
-}
+.chart{height:185px;display:flex;align-items:end;gap:12px;padding-top:10px;border-bottom:1px solid var(--line)}
+.bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(0deg,#6555d9,#9a8bff);min-width:8px;opacity:.9}
 .days{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;margin-top:12px}
 .activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .activity:last-child{border:0}
@@ -103,24 +74,50 @@ th{color:var(--muted);font-weight:500}
 .status{color:var(--green);background:#17352d;padding:5px 9px;border-radius:20px;font-size:10px}
 .form-input{
   background:#0b0e15;color:white;border:1px solid var(--line);
-  border-radius:9px;padding:12px;width:100%;margin:8px 0 15px;
-  outline:none
+  border-radius:9px;padding:12px;width:100%;margin:8px 0 15px;outline:none
 }
 .form-input:focus{border-color:var(--accent)}
 .form-label{font-size:12px;color:var(--muted)}
-.modal{
-  display:none;position:fixed;inset:0;background:#000a;
-  z-index:10;align-items:center;justify-content:center;padding:20px
-}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.modal-box{
-  width:100%;max-width:420px;background:var(--panel);
-  border:1px solid var(--line);padding:25px;border-radius:16px
-}
+.modal-box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:16px}
 .modal-box h3{margin-bottom:20px}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end}
-.mobile-menu{display:none}
 .empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
+
+/* AUTH */
+#authScreen{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:#080b10;
+}
+.auth-card{
+  width:100%;max-width:420px;background:#11151e;
+  border:1px solid #252c39;border-radius:18px;padding:30px;
+}
+.auth-logo{text-align:center;font-size:27px;font-weight:900;letter-spacing:-1px;margin-bottom:8px}
+.auth-logo span{color:#8b7cff}
+.auth-subtitle{text-align:center;color:#8791a3;font-size:13px;margin-bottom:25px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tabs button{
+  flex:1;padding:12px;border:1px solid #252c39;
+  background:#171d28;color:#aab3c0;border-radius:9px
+}
+.auth-tabs button.active{background:#8b7cff;color:white;border-color:#8b7cff}
+.auth-input,.auth-select{
+  width:100%;padding:14px;margin-bottom:13px;
+  background:#090b10;border:1px solid #30394a;
+  border-radius:9px;color:white;outline:none;font-size:14px
+}
+.auth-input:focus,.auth-select:focus{border-color:#8b7cff}
+.auth-submit{
+  width:100%;padding:14px;border:0;border-radius:9px;
+  background:#8b7cff;color:white;font-weight:bold;margin-top:5px
+}
+.auth-message{font-size:12px;color:#ffb5b5;text-align:center;margin-top:15px;min-height:18px;line-height:1.5}
+.auth-note{font-size:11px;color:#8791a3;text-align:center;margin-top:15px}
+#clientPortal{display:none;min-height:100vh;padding:25px}
+.client-card{max-width:700px;margin:60px auto;background:#11151e;border:1px solid #252c39;border-radius:16px;padding:30px}
 @media(max-width:950px){
  .sidebar{width:210px}
  .main{margin-left:210px;width:calc(100% - 210px);padding:24px}
@@ -135,12 +132,62 @@ th{color:var(--muted);font-weight:500}
  .content-grid{grid-template-columns:1fr}
  .topbar h2{font-size:18px}
  .welcome h1{font-size:23px}
- .mobile-menu{display:block}
 }
 </style>
 </head>
+
 <body>
-<div class="app">
+
+<!-- AUTHENTICATION -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">BIZZ<span>CONTROL</span></div>
+    <div class="auth-subtitle">Бизнесіңді бір жүйемен басқар</div>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" type="button">Кіру</button>
+      <button id="registerTab" type="button">Тіркелу</button>
+    </div>
+
+    <form id="authForm">
+      <input class="auth-input" id="authName" type="text"
+        placeholder="Атыңыз" style="display:none">
+
+      <input class="auth-input" id="authEmail" type="email"
+        placeholder="Email" required>
+
+      <input class="auth-input" id="authPassword" type="password"
+        placeholder="Құпиясөз (кемінде 6 таңба)" required minlength="6">
+
+      <select class="auth-select" id="authRole" style="display:none">
+        <option value="owner">Бизнес иесі</option>
+        <option value="client">Клиент</option>
+      </select>
+
+      <button class="auth-submit" id="authSubmit" type="submit">Кіру</button>
+      <div class="auth-message" id="authMessage"></div>
+    </form>
+
+    <div class="auth-note">BIZZCONTROL — Business Management</div>
+  </div>
+</div>
+
+<!-- CLIENT ACCOUNT VIEW -->
+<div id="clientPortal">
+  <div class="logo">BIZZ<span>CONTROL</span></div>
+  <div class="client-card">
+    <h1>Қош келдіңіз!</h1>
+    <p class="muted" style="margin-top:12px">
+      Сіз клиент аккаунтымен кірдіңіз.
+    </p>
+    <p id="clientEmail" style="margin-top:15px"></p>
+    <button class="btn" style="margin-top:25px" onclick="logout()">Аккаунттан шығу</button>
+  </div>
+</div>
+
+<!-- BUSINESS OWNER APP -->
+<div class="app" id="ownerApp">
+
 <aside class="sidebar">
   <div class="logo">BIZZ<span>CONTROL</span></div>
   <div class="section-label">WORKSPACE</div>
@@ -153,9 +200,13 @@ th{color:var(--muted);font-weight:500}
   <button class="nav-btn" onclick="showPage('finance',this)">↗ Қаржы</button>
   <button class="nav-btn" onclick="showPage('analytics',this)">▥ Аналитика</button>
   <button class="nav-btn" onclick="showPage('settings',this)">⚙ Баптаулар</button>
+
   <div class="profile">
-    <div class="avatar">BC</div>
-    <div><b style="font-size:12px">Business Owner</b><small>Administrator</small></div>
+    <div class="avatar" id="profileAvatar">BC</div>
+    <div>
+      <b style="font-size:12px" id="profileName">Business Owner</b>
+      <small id="profileEmail">Administrator</small>
+    </div>
   </div>
 </aside>
 
@@ -165,6 +216,7 @@ th{color:var(--muted);font-weight:500}
   <div class="top-actions">
     <button class="btn secondary" onclick="alert('Хабарламалар әзірге демо режимде')">♧</button>
     <button class="btn" onclick="openModal()">+ Қосу</button>
+    <button class="btn secondary" onclick="logout()">Шығу</button>
   </div>
 </header>
 
@@ -174,7 +226,7 @@ th{color:var(--muted);font-weight:500}
     <p>Сіздің бизнесіңіздің бүгінгі жағдайы.</p>
   </div>
   <div class="grid">
-    <div class="card"><div class="card-label">Жалпы табыс</div><div class="card-value">0 ₸</div><div class="change">↑ Табыс есебі</div></div>
+    <div class="card"><div class="card-label">Жалпы табыс</div><div class="card-value" id="totalIncome">0 ₸</div><div class="change">↑ Табыс есебі</div></div>
     <div class="card"><div class="card-label">Клиенттер</div><div class="card-value" id="clientCount">0</div><div class="change">Тіркелген клиенттер</div></div>
     <div class="card"><div class="card-label">Қызметкерлер</div><div class="card-value" id="staffCount">0</div><div class="change">Команда</div></div>
     <div class="card"><div class="card-label">Брондаулар</div><div class="card-value" id="bookingCount">0</div><div class="change">Барлық жазылулар</div></div>
@@ -237,7 +289,11 @@ th{color:var(--muted);font-weight:500}
 
 <section class="page" id="analytics">
   <div class="welcome"><h1>Аналитика</h1><p>Бизнес көрсеткіштері мен нәтижелер.</p></div>
-  <div class="card"><h3>Жалпы статистика</h3><p class="muted" style="margin-top:15px">Клиенттер: <b id="aClients">0</b></p><p class="muted" style="margin-top:10px">Қызметкерлер: <b id="aStaff">0</b></p><p class="muted" style="margin-top:10px">Брондаулар: <b id="aBookings">0</b></p></div>
+  <div class="card"><h3>Жалпы статистика</h3>
+    <p class="muted" style="margin-top:15px">Клиенттер: <b id="aClients">0</b></p>
+    <p class="muted" style="margin-top:10px">Қызметкерлер: <b id="aStaff">0</b></p>
+    <p class="muted" style="margin-top:10px">Брондаулар: <b id="aBookings">0</b></p>
+  </div>
 </section>
 
 <section class="page" id="settings">
@@ -247,7 +303,7 @@ th{color:var(--muted);font-weight:500}
     <input class="form-input" id="companyName" value="My Business">
     <label class="form-label">Телефон</label>
     <input class="form-input" placeholder="+7 777 000 00 00">
-    <button class="btn" onclick="alert('Бұл нұсқада баптаулар тек интерфейс режимінде')">Сақтау</button>
+    <button class="btn" onclick="alert('Баптаулар әзірге демо режимде')">Сақтау</button>
   </div>
 </section>
 </main>
@@ -319,7 +375,9 @@ function renderTable(id,items,keys){
  '<tr>'+keys.map(k=>`<td>${escapeHTML(item[k]||'')}</td>`).join('')+'<td><span class="status">Белсенді</span></td></tr>'
  ).join(''):`<tr><td colspan="${keys.length+1}" class="empty">Әзірге дерек жоқ</td></tr>`;
 }
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+}
 function update(){
  document.getElementById('clientCount').textContent=data.client.length;
  document.getElementById('staffCount').textContent=data.staff.length;
@@ -328,11 +386,12 @@ function update(){
  renderTable('staffTable',data.staff,['name','job']);
  renderTable('serviceTable',data.service,['name','price']);
  renderTable('bookingTable',data.booking,['name','service','date']);
- let income=data.income.reduce((s,x)=>s+Number(x.price),0);
- let expense=data.expense.reduce((s,x)=>s+Number(x.price),0);
- document.getElementById('income').textContent=money(income);
- document.getElementById('expense').textContent=money(expense);
- document.getElementById('profit').textContent=money(income-expense);
+ let inc=data.income.reduce((s,x)=>s+Number(x.price),0);
+ let exp=data.expense.reduce((s,x)=>s+Number(x.price),0);
+ document.getElementById('income').textContent=money(inc);
+ document.getElementById('expense').textContent=money(exp);
+ document.getElementById('profit').textContent=money(inc-exp);
+ document.getElementById('totalIncome').textContent=money(inc);
  document.getElementById('transactionCount').textContent=data.income.length+data.expense.length;
  document.getElementById('aClients').textContent=data.client.length;
  document.getElementById('aStaff').textContent=data.staff.length;
@@ -343,7 +402,28 @@ function update(){
 }
 update();
 </script>
+
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-</body>
-</html>
+
+<!-- SUPABASE AUTHENTICATION -->
+<script>
+const SUPABASE_URL = "https://nlpqfxvrkybpsnphnnzv.supabase.co";
+
+/* ӨЗ PUBLISHABLE KEY КІЛТІҢДІ ОСЫ ЖЕРГЕ ҚОЙ */
+const SUPABASE_KEY = "МҰНДА_ӨЗІҢНІҢ_sb_publishable_КІЛТІҢ";
+
+let supabaseClient = null;
+
+const authScreen = document.getElementById("authScreen");
+const ownerApp = document.getElementById("ownerApp");
+const clientPortal = document.getElementById("clientPortal");
+const authForm = document.getElementById("authForm");
+const authName = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authRole = document.getElementById("authRole");
+const authMessage = document.getElementById("authMessage");
+const authSubmit = document.getElementById("authSubmit");
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registe
