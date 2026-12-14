@@ -1,114 +1,78 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIZCONTROL — Dashboard</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIZCONTROL</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="dashboard">
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>BIZ<span>CONTROL</span></h2>
+            <p>SMART BUSINESS MANAGEMENT</p>
 
-  <aside class="sidebar">
-    <div class="logo">BIZ<span>CONTROL</span></div>
+            <nav>
+                <a href="#">Dashboard</a>
+                <a href="#">Кірістер</a>
+                <a href="#">Шығыстар</a>
+                <a href="#">Операциялар</a>
+                <a href="#">Қызметкерлер</a>
+                <a href="#">Клиенттер</a>
+                <a href="#">Баптаулар</a>
+            </nav>
+        </aside>
 
-    <p class="menu-title">БАСҚАРУ</p>
-    <nav>
-      <a class="active" href="#">▦ Dashboard</a>
-      <a href="#">↗ Кірістер</a>
-      <a href="#">↙ Шығыстар</a>
-      <a href="#">◷ Операциялар</a>
-      <a href="#">♙ Қызметкерлер</a>
-      <a href="#">♧ Клиенттер</a>
-      <a href="#">⚙ Баптаулар</a>
-    </nav>
+        <main class="main-content">
+            <h1>Басқару панелі</h1>
+            <p>Бизнесіңіздің қаржысын бір жерден басқарыңыз.</p>
 
-    <div class="sidebar-bottom">
-      <div class="user-avatar">BC</div>
-      <div>
-        <strong>Менің бизнесім</strong>
-        <small>Administrator</small>
-      </div>
+            <div class="stats">
+                <div class="card">
+                    <h3>Баланс</h3>
+                    <h2 id="balance">0 ₸</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Кірістер</h3>
+                    <h2 id="income">0 ₸</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Шығыстар</h3>
+                    <h2 id="expense">0 ₸</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Пайда</h3>
+                    <h2 id="profit">0 ₸</h2>
+                </div>
+            </div>
+
+            <h2>Соңғы операциялар</h2>
+
+            <button onclick="addOperation()">+ Операция қосу</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Атауы</th>
+                        <th>Түрі</th>
+                        <th>Сомасы</th>
+                    </tr>
+                </thead>
+                <tbody id="operations">
+                    <tr>
+                        <td colspan="3">Әзірге операция жоқ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
     </div>
-  </aside>
 
-  <main class="main">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
 
-    <header class="topbar">
-      <div>
-        <h1>Dashboard</h1>
-        <p>Бизнесіңнің бүгінгі жағдайы</p>
-      </div>
-      <button class="add-btn" onclick="addOperation()">+ Операция қосу</button>
-    </header>
-
-    <section class="welcome">
-      <div>
-        <span>SMART BUSINESS MANAGEMENT</span>
-        <h2>Қош келдің!</h2>
-        <p>Бизнесіңді бір жерден бақыла және басқар.</p>
-      </div>
-        <div class="welcome-icon">BC</div>
-    </section>
-
-    <section class="stats">
-
-      <div class="stat-card">
-        <p>Жалпы баланс</p>
-        <h2 id="balance">0 ₸</h2>
-        <small>Барлық операциялар бойынша</small>
-      </div>
-
-      <div class="stat-card">
-        <p>Жалпы кіріс</p>
-        <h2 id="income">0 ₸</h2>
-        <small>Түскен қаражат</small>
-      </div>
-
-      <div class="stat-card">
-        <p>Жалпы шығыс</p>
-        <h2 id="expense">0 ₸</h2>
-        <small>Жұмсалған қаражат</small>
-      </div>
-
-      <div class="stat-card">
-        <p>Таза пайда</p>
-        <h2 id="profit">0 ₸</h2>
-        <small>Кіріс минус шығыс</small>
-      </div>
-
-    </section>
-
-    <section class="content-card">
-      <div class="section-header">
-        <div>
-          <h2>Соңғы операциялар</h2>
-          <p>Бизнесіңдегі ақша қозғалысы</p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Атауы</th>
-              <th>Түрі</th>
-              <th>Сомасы</th>
-            </tr>
-          </thead>
-          <tbody id="operations">
-            <tr>
-              <td colspan="3" class="empty">Әзірге операция жоқ</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
