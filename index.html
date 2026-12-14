@@ -3,76 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BIZCONTROL</title>
+    <title>BIZCONTROL — Smart Business Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="dashboard">
+    <!-- КІРУ ЖӘНЕ ТІРКЕЛУ -->
+    <section id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <h1>BIZ<span>CONTROL</span></h1>
+            <p class="tagline">SMART BUSINESS MANAGEMENT</p>
+
+            <div class="auth-tabs">
+                <button id="login-tab" class="active" onclick="showAuth('login')">Кіру</button>
+                <button id="register-tab" onclick="showAuth('register')">Тіркелу</button>
+            </div>
+
+            <form id="login-form">
+                <h2>Қош келдіңіз!</h2>
+                <label>Email</label>
+                <input id="login-email" type="email" placeholder="example@mail.com" required>
+                <label>Пароль</label>
+                <input id="login-password" type="password" placeholder="Пароль" required>
+                <button class="primary-btn" type="submit">Аккаунтқа кіру</button>
+            </form>
+
+            <form id="register-form" class="hidden">
+                <h2>Жаңа аккаунт</h2>
+                <label>Бизнес атауы</label>
+                <input id="business-name" type="text" placeholder="Мысалы: ABS DETAILING" required>
+                <label>Email</label>
+                <input id="register-email" type="email" placeholder="example@mail.com" required>
+                <label>Пароль</label>
+                <input id="register-password" type="password" placeholder="Кемінде 6 таңба" minlength="6" required>
+                <button class="primary-btn" type="submit">Тіркелу</button>
+            </form>
+
+            <p id="auth-message" class="message"></p>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-screen" class="dashboard hidden">
         <aside class="sidebar">
             <h2>BIZ<span>CONTROL</span></h2>
-            <p>SMART BUSINESS MANAGEMENT</p>
+            <p class="tagline">SMART BUSINESS MANAGEMENT</p>
 
             <nav>
-                <a href="#">Dashboard</a>
-                <a href="#">Кірістер</a>
-                <a href="#">Шығыстар</a>
-                <a href="#">Операциялар</a>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#operations-section">Операциялар</a>
                 <a href="#">Қызметкерлер</a>
                 <a href="#">Клиенттер</a>
                 <a href="#">Баптаулар</a>
             </nav>
+
+            <button id="logout-button" class="logout-btn">Аккаунттан шығу</button>
         </aside>
 
         <main class="main-content">
-            <h1>Басқару панелі</h1>
-            <p>Бизнесіңіздің қаржысын бір жерден басқарыңыз.</p>
+            <div class="topbar">
+                <div>
+                    <h1>Басқару панелі</h1>
+                    <p id="welcome-text">Бизнесіңізді басқарыңыз</p>
+                </div>
+            </div>
 
             <div class="stats">
                 <div class="card">
-                    <h3>Баланс</h3>
+                    <p>Баланс</p>
                     <h2 id="balance">0 ₸</h2>
                 </div>
-
                 <div class="card">
-                    <h3>Кірістер</h3>
+                    <p>Кірістер</p>
                     <h2 id="income">0 ₸</h2>
                 </div>
-
                 <div class="card">
-                    <h3>Шығыстар</h3>
+                    <p>Шығыстар</p>
                     <h2 id="expense">0 ₸</h2>
                 </div>
-
                 <div class="card">
-                    <h3>Пайда</h3>
+                    <p>Пайда</p>
                     <h2 id="profit">0 ₸</h2>
                 </div>
             </div>
 
-            <h2>Соңғы операциялар</h2>
+            <section id="operations-section" class="operations-section">
+                <div class="section-heading">
+                    <h2>Соңғы операциялар</h2>
+                    <button onclick="addOperation()" class="primary-btn">+ Операция қосу</button>
+                </div>
 
-            <button onclick="addOperation()">+ Операция қосу</button>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Атауы</th>
-                        <th>Түрі</th>
-                        <th>Сомасы</th>
-                    </tr>
-                </thead>
-                <tbody id="operations">
-                    <tr>
-                        <td colspan="3">Әзірге операция жоқ</td>
-                    </tr>
-                </tbody>
-            </table>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Атауы</th>
+                                <th>Түрі</th>
+                                <th>Сомасы</th>
+                            </tr>
+                        </thead>
+                        <tbody id="operations">
+                            <tr><td colspan="3">Жүктелуде...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p id="dashboard-message" class="message"></p>
+            </section>
         </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
-
 </body>
 </html>
