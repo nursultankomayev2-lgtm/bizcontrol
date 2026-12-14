@@ -3,34 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIZCONTROL — Business Management</title>
+  <title>BIZCONTROL — Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="header">
+<div class="dashboard">
+
+  <aside class="sidebar">
     <div class="logo">BIZ<span>CONTROL</span></div>
-    <button class="login-btn">Кіру</button>
-  </header>
 
-  <main class="hero">
-    <div class="tag">SMART BUSINESS MANAGEMENT</div>
-    <h1>Бизнесіңді<br><span>бір жерден басқар.</span></h1>
-    <p>Кіріс, шығыс, қызметкерлер және пайда. Барлығы бір қарапайым жүйеде.</p>
-    <button class="start-btn">Бастау</button>
-  </main>
+    <p class="menu-title">БАСҚАРУ</p>
+    <nav>
+      <a class="active" href="#">▦ Dashboard</a>
+      <a href="#">↗ Кірістер</a>
+      <a href="#">↙ Шығыстар</a>
+      <a href="#">◷ Операциялар</a>
+      <a href="#">♙ Қызметкерлер</a>
+      <a href="#">♧ Клиенттер</a>
+      <a href="#">⚙ Баптаулар</a>
+    </nav>
 
-  <section class="features">
-    <h2>Бизнесіңді бақылауда ұста</h2>
-    <div class="cards">
-      <div class="card"><h3>Кіріс</h3><p>Барлық табысыңды бақыла.</p></div>
-      <div class="card"><h3>Шығыс</h3><p>Шығындарыңды есепте.</p></div>
-      <div class="card"><h3>Таза пайда</h3><p>Нақты пайдаңды көр.</p></div>
-      <div class="card"><h3>Қызметкерлер</h3><p>Жұмысшыларды басқар.</p></div>
+    <div class="sidebar-bottom">
+      <div class="user-avatar">BC</div>
+      <div>
+        <strong>Менің бизнесім</strong>
+        <small>Administrator</small>
+      </div>
     </div>
-  </section>
+  </aside>
 
-  <footer>© 2026 BIZCONTROL. All rights reserved.</footer>
+  <main class="main">
 
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Бизнесіңнің бүгінгі жағдайы</p>
+      </div>
+      <button class="add-btn" onclick="addOperation()">+ Операция қосу</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <span>SMART BUSINESS MANAGEMENT</span>
+        <h2>Қош келдің!</h2>
+        <p>Бизнесіңді бір жерден бақыла және басқар.</p>
+      </div>
+        <div class="welcome-icon">BC</div>
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <p>Жалпы баланс</p>
+        <h2 id="balance">0 ₸</h2>
+        <small>Барлық операциялар бойынша</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Жалпы кіріс</p>
+        <h2 id="income">0 ₸</h2>
+        <small>Түскен қаражат</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Жалпы шығыс</p>
+        <h2 id="expense">0 ₸</h2>
+        <small>Жұмсалған қаражат</small>
+      </div>
+
+      <div class="stat-card">
+        <p>Таза пайда</p>
+        <h2 id="profit">0 ₸</h2>
+        <small>Кіріс минус шығыс</small>
+      </div>
+
+    </section>
+
+    <section class="content-card">
+      <div class="section-header">
+        <div>
+          <h2>Соңғы операциялар</h2>
+          <p>Бизнесіңдегі ақша қозғалысы</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Атауы</th>
+              <th>Түрі</th>
+              <th>Сомасы</th>
+            </tr>
+          </thead>
+          <tbody id="operations">
+            <tr>
+              <td colspan="3" class="empty">Әзірге операция жоқ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
