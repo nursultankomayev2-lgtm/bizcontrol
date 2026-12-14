@@ -426,3 +426,122 @@ const authMessage = document.getElementById("authMessage");
 const authSubmit = document.getElementById("authSubmit");
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
+let isRegisterMode = false;
+
+function showAuthMessage(message, error = false) {
+    authMessage.textContent = message;
+    authMessage.style.color = error ? "#ff5b5b" : "#38d996";
+}
+
+function switchAuthMode(register) {
+    isRegisterMode = register;
+
+    authName.style.display = register ? "block" : "none";
+
+    loginTab.classList.toggle("active", !register);
+    registerTab.classList.toggle("active", register);
+
+    authSubmit.textContent = register ? "Тіркелу" : "Кіру";
+    showAuthMessage("");
+}
+
+loginTab.addEventListener("click", () => switchAuthMode(false));
+registerTab.addEventListener("click", () => switchAuthMode(true));
+
+async function initSupabase() {
+    if (!window.supabase) {
+        showAuthMessage("Supabase кітапханасы жүктелмеді.", true);
+        return;
+    }
+
+    if (!SUPABASE_KEY.startsWith("sb_publishable_")) {
+        showAuthMessage("Supabase кілтін тексер.", true);
+        return;
+    }
+
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+        const name = authName.value.trim();
+        const role = authRole.value;
+
+        authSubmit.disabled = true;
+        showAuthMessage("Күте тұр...");
+
+        try {
+            let result;
+
+            if (isRegisterMode) {
+                if (!name) {
+                    showAuthMessage("Атыңды енгіз.", true);
+                    return;
+                }
+
+                result = await supabaseClient.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: name,
+                            role: role
+                        }
+                    }
+                });
+            } else {
+                result = await supabaseClient.auth.signInWithPassword({
+                    email,
+                    password
+                });
+            }
+
+            if (result.error) throw result.error;
+
+            if (isRegisterMode && !result.data.session) {
+                showAuthMessage("Поштаңа растау сілтемесі жіберілді.");
+                return;
+            }
+
+            const user = result.data.user;
+            const userRole = user.user_metadata?.role || role;
+
+            authScreen.style.display = "none";
+
+            if (userRole === "client") {
+                clientPortal.style.display = "block";
+                ownerApp.style.display = "none";
+            } else {
+                ownerApp.style.display = "block";
+                clientPortal.style.display = "none";
+            }
+
+            showAuthMessage("");
+        } catch (error) {
+            showAuthMessage(error.message || "Қате пайда болды.", true);
+        } finally {
+            authSubmit.disabled = false;
+        }
+    });
+
+    const { data } = await supabaseClient.auth.getSession();
+
+    if (data.session) {
+        const role = data.session.user.user_metadata?.role || "owner";
+
+        authScreen.style.display = "none";
+
+        if (role === "client") {
+            clientPortal.style.display = "block";
+        } else {
+            ownerApp.style.display = "block";
+        }
+    }
+}
+
+initSupabase();
