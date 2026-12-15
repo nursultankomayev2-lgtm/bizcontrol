@@ -2,547 +2,463 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIZZCONTROL — Business Management</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#090b10;
-  --panel:#11151e;
-  --panel2:#171d28;
-  --line:#252c39;
-  --text:#f3f5fa;
-  --muted:#8791a3;
-  --accent:#8b7cff;
-  --green:#35d49a;
+--bg:#090b10;--panel:#11151e;--panel2:#171d28;
+--line:#252c39;--text:#f3f5fa;--muted:#8791a3;
+--accent:#8b7cff;--green:#35d49a;--red:#ff7474
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button{cursor:pointer;font:inherit}
-.app{display:none;min-height:100vh}
-.sidebar{
-  width:250px;background:#0d1017;border-right:1px solid var(--line);
-  padding:25px 17px;position:fixed;height:100vh;
-  display:flex;flex-direction:column
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px;margin:5px 8px 35px}
-.logo span{color:var(--accent)}
-.section-label{color:#687386;font-size:10px;font-weight:bold;letter-spacing:1.5px;margin:18px 10px 10px}
-.nav-btn{
-  width:100%;border:0;background:transparent;color:#a3adbd;
-  padding:12px;border-radius:10px;text-align:left;
-  display:flex;gap:12px;align-items:center;margin:3px 0;font-size:13px
-}
-.nav-btn:hover,.nav-btn.active{background:#24213a;color:white}
-.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}
-.profile{margin-top:auto;border-top:1px solid var(--line);padding-top:17px;display:flex;align-items:center;gap:10px}
-.avatar{width:37px;height:37px;border-radius:12px;background:#343052;display:grid;place-items:center;font-weight:bold}
-.profile small{display:block;color:var(--muted);margin-top:4px}
-.main{margin-left:250px;width:calc(100% - 250px);padding:30px 35px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
-.topbar h2{font-size:23px}
-.top-actions{display:flex;gap:10px;align-items:center}
-.btn{background:var(--accent);color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:600;font-size:12px}
-.btn:hover{opacity:.85}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.btn{background:var(--accent);color:white;border:0;padding:11px 16px;border-radius:9px;font-size:12px;font-weight:bold}
 .btn.secondary{background:var(--panel2);border:1px solid var(--line)}
-.welcome{margin-bottom:27px}
-.welcome h1{font-size:28px;margin-bottom:8px}
-.welcome p,.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;min-width:0}
-.card-label{color:var(--muted);font-size:12px;margin-bottom:15px}
-.card-value{font-size:26px;font-weight:750}
-.change{font-size:11px;color:var(--green);margin-top:9px}
-.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px;margin-top:20px}
-.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.panel-title h3{font-size:15px}
-.panel-title span{font-size:11px;color:var(--muted)}
-.chart{height:185px;display:flex;align-items:end;gap:12px;padding-top:10px;border-bottom:1px solid var(--line)}
-.bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(0deg,#6555d9,#9a8bff);min-width:8px;opacity:.9}
-.days{display:flex;justify-content:space-around;color:var(--muted);font-size:10px;margin-top:12px}
-.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.activity:last-child{border:0}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:4px}
-.activity b{font-size:12px}
-.activity p{font-size:11px;color:var(--muted);margin-top:5px}
-.page{display:none}
-.page.active{display:block}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left}
-th,td{padding:15px 12px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
-th{color:var(--muted);font-weight:500}
-.status{color:var(--green);background:#17352d;padding:5px 9px;border-radius:20px;font-size:10px}
-.form-input{
-  background:#0b0e15;color:white;border:1px solid var(--line);
-  border-radius:9px;padding:12px;width:100%;margin:8px 0 15px;outline:none
+.btn.danger{background:#48252c;color:#ffaaaa}
+input,select{
+width:100%;padding:12px;background:#090b10;color:white;
+border:1px solid var(--line);border-radius:9px;margin:7px 0 14px
 }
-.form-input:focus{border-color:var(--accent)}
-.form-label{font-size:12px;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:16px}
-.modal-box h3{margin-bottom:20px}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end}
-.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
-
-/* AUTH */
+label{font-size:12px;color:var(--muted)}
+h1{font-size:27px;margin-bottom:9px}
+h2{font-size:21px}
+h3{font-size:15px}
+.muted{color:var(--muted);font-size:13px}
 #authScreen{
-  position:fixed;inset:0;z-index:99999;
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;background:#080b10;
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:20px
 }
 .auth-card{
-  width:100%;max-width:420px;background:#11151e;
-  border:1px solid #252c39;border-radius:18px;padding:30px;
+width:100%;max-width:420px;background:var(--panel);
+border:1px solid var(--line);border-radius:18px;padding:28px
 }
-.auth-logo{text-align:center;font-size:27px;font-weight:900;letter-spacing:-1px;margin-bottom:8px}
-.auth-logo span{color:#8b7cff}
-.auth-subtitle{text-align:center;color:#8791a3;font-size:13px;margin-bottom:25px}
-.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
-.auth-tabs button{
-  flex:1;padding:12px;border:1px solid #252c39;
-  background:#171d28;color:#aab3c0;border-radius:9px
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.auth-card .logo{text-align:center;margin-bottom:8px}
+.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:25px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;background:var(--panel2);color:white;border:1px solid var(--line);padding:12px;border-radius:9px}
+.tabs button.active{background:var(--accent)}
+#authMessage,.message{font-size:12px;margin-top:12px;line-height:1.5;color:#ffaaaa}
+#ownerApp{display:none;min-height:100vh}
+.sidebar{
+width:245px;position:fixed;inset:0 auto 0 0;background:#0d1017;
+border-right:1px solid var(--line);padding:23px 16px;
+display:flex;flex-direction:column;overflow-y:auto
 }
-.auth-tabs button.active{background:#8b7cff;color:white;border-color:#8b7cff}
-.auth-input,.auth-select{
-  width:100%;padding:14px;margin-bottom:13px;
-  background:#090b10;border:1px solid #30394a;
-  border-radius:9px;color:white;outline:none;font-size:14px
+.sidebar .logo{margin:5px 8px 30px}
+.section-label{font-size:10px;color:#687386;letter-spacing:1.5px;margin:18px 10px 9px}
+.nav-btn{
+width:100%;border:0;background:none;color:#a3adbd;padding:12px;
+border-radius:9px;text-align:left;margin:2px 0;font-size:13px
 }
-.auth-input:focus,.auth-select:focus{border-color:#8b7cff}
-.auth-submit{
-  width:100%;padding:14px;border:0;border-radius:9px;
-  background:#8b7cff;color:white;font-weight:bold;margin-top:5px
-}
-.auth-message{font-size:12px;color:#ffb5b5;text-align:center;margin-top:15px;min-height:18px;line-height:1.5}
-.auth-note{font-size:11px;color:#8791a3;text-align:center;margin-top:15px}
+.nav-btn.active,.nav-btn:hover{background:#24213a;color:white}
+.profile{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;gap:10px;align-items:center}
+.avatar{width:36px;height:36px;border-radius:10px;background:#343052;display:grid;place-items:center}
+.profile small{display:block;color:var(--muted);margin-top:4px;font-size:10px}
+.main{margin-left:245px;padding:28px 32px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px;flex-wrap:wrap}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.company-select{width:auto;min-width:170px;margin:0}
+.page{display:none}.page.active{display:block}
+.welcome{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card-label{font-size:12px;color:var(--muted);margin-bottom:13px}
+.card-value{font-size:25px;font-weight:bold}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-top:17px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+th{color:var(--muted);font-weight:normal}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.status{background:#17352d;color:var(--green);padding:5px 9px;border-radius:20px;font-size:10px}
+.delete-btn{border:0;background:#48252c;color:#ffaaaa;padding:6px 9px;border-radius:7px;font-size:11px}
+.activity{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+.setup-wrap{max-width:550px;margin:65px auto}
+.setup-wrap .card{padding:28px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{width:100%;max-width:430px;max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px}
+.modal-box h3{margin-bottom:20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
 #clientPortal{display:none;min-height:100vh;padding:25px}
-.client-card{max-width:700px;margin:60px auto;background:#11151e;border:1px solid #252c39;border-radius:16px;padding:30px}
+.client-card{max-width:650px;margin:55px auto;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 @media(max-width:950px){
- .sidebar{width:210px}
- .main{margin-left:210px;width:calc(100% - 210px);padding:24px}
- .grid{grid-template-columns:repeat(2,1fr)}
+.sidebar{width:205px}.main{margin-left:205px;padding:22px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- .sidebar{display:none}
- .main{margin:0;width:100%;padding:18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .card{padding:14px}
- .card-value{font-size:20px}
- .content-grid{grid-template-columns:1fr}
- .topbar h2{font-size:18px}
- .welcome h1{font-size:23px}
+.sidebar{position:static;width:100%;height:auto;padding:12px;display:block}
+.sidebar .logo{margin:8px}
+.sidebar .section-label,.sidebar .profile{display:none}
+.sidebar nav{display:flex;overflow-x:auto;gap:5px}
+.nav-btn{width:auto;white-space:nowrap;padding:10px}
+.main{margin:0;padding:17px}
+.grid{gap:8px}.card{padding:13px}.card-value{font-size:20px}
+.content-grid{grid-template-columns:1fr}
+.topbar h2{font-size:18px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- AUTHENTICATION -->
+<!-- AUTH -->
 <div id="authScreen">
-  <div class="auth-card">
-    <div class="auth-logo">BIZZ<span>CONTROL</span></div>
-    <div class="auth-subtitle">Бизнесіңді бір жүйемен басқар</div>
-
-    <div class="auth-tabs">
-      <button id="loginTab" class="active" type="button">Кіру</button>
-      <button id="registerTab" type="button">Тіркелу</button>
-    </div>
-
-    <form id="authForm">
-      <input class="auth-input" id="authName" type="text"
-        placeholder="Атыңыз" style="display:none">
-
-      <input class="auth-input" id="authEmail" type="email"
-        placeholder="Email" required>
-
-      <input class="auth-input" id="authPassword" type="password"
-        placeholder="Құпиясөз (кемінде 6 таңба)" required minlength="6">
-
-      <select class="auth-select" id="authRole" style="display:none">
-        <option value="owner">Бизнес иесі</option>
-        <option value="client">Клиент</option>
-      </select>
-
-      <button class="auth-submit" id="authSubmit" type="submit">Кіру</button>
-      <div class="auth-message" id="authMessage"></div>
-    </form>
-
-    <div class="auth-note">BIZZCONTROL — Business Management</div>
-  </div>
+<div class="auth-card">
+<div class="logo">BIZZ<span>CONTROL</span></div>
+<div class="auth-sub">Бизнесіңді бір жүйемен басқар</div>
+<div class="tabs">
+<button id="loginTab" class="active" type="button">Кіру</button>
+<button id="registerTab" type="button">Тіркелу</button>
+</div>
+<form id="authForm">
+<div id="registerFields" class="hidden">
+<label>Атыңыз</label>
+<input id="authName" placeholder="Толық аты-жөніңіз">
+<label>Аккаунт түрі</label>
+<select id="authRole">
+<option value="owner">Бизнес иесі</option>
+<option value="client">Клиент</option>
+</select>
+</div>
+<label>Email</label>
+<input id="authEmail" type="email" required placeholder="Email">
+<label>Құпиясөз</label>
+<input id="authPassword" type="password" required minlength="6" placeholder="Кемінде 6 таңба">
+<button class="btn" id="authSubmit" style="width:100%">Кіру</button>
+<div id="authMessage"></div>
+</form>
+</div>
 </div>
 
-<!-- CLIENT ACCOUNT VIEW -->
-<div id="clientPortal">
-  <div class="logo">BIZZ<span>CONTROL</span></div>
-  <div class="client-card">
-    <h1>Қош келдіңіз!</h1>
-    <p class="muted" style="margin-top:12px">
-      Сіз клиент аккаунтымен кірдіңіз.
-    </p>
-    <p id="clientEmail" style="margin-top:15px"></p>
-    <button class="btn" style="margin-top:25px" onclick="logout()">Аккаунттан шығу</button>
-  </div>
+<!-- CLIENT -->
+<div id="clientPortal" class="hidden">
+<div class="logo">BIZZ<span>CONTROL</span></div>
+<div class="client-card">
+<h1>Клиент аккаунты</h1>
+<p class="muted" id="clientEmail"></p>
+<p class="muted" style="margin-top:15px">Сіздің клиенттік кабинетіңіз.</p>
+<button class="btn" onclick="logout()" style="margin-top:22px">Шығу</button>
+</div>
 </div>
 
-<!-- BUSINESS OWNER APP -->
-<div class="app" id="ownerApp">
-
+<!-- OWNER APP -->
+<div id="ownerApp">
 <aside class="sidebar">
-  <div class="logo">BIZZ<span>CONTROL</span></div>
-  <div class="section-label">WORKSPACE</div>
-  <button class="nav-btn active" onclick="showPage('dashboard',this)">◈ Dashboard</button>
-  <button class="nav-btn" onclick="showPage('clients',this)">♙ Клиенттер</button>
-  <button class="nav-btn" onclick="showPage('staff',this)">♧ Қызметкерлер</button>
-  <button class="nav-btn" onclick="showPage('services',this)">◇ Қызметтер</button>
-  <button class="nav-btn" onclick="showPage('booking',this)">▦ Брондау</button>
-  <div class="section-label">MANAGEMENT</div>
-  <button class="nav-btn" onclick="showPage('finance',this)">↗ Қаржы</button>
-  <button class="nav-btn" onclick="showPage('analytics',this)">▥ Аналитика</button>
-  <button class="nav-btn" onclick="showPage('settings',this)">⚙ Баптаулар</button>
-
-  <div class="profile">
-    <div class="avatar" id="profileAvatar">BC</div>
-    <div>
-      <b style="font-size:12px" id="profileName">Business Owner</b>
-      <small id="profileEmail">Administrator</small>
-    </div>
-  </div>
+<div class="logo">BIZZ<span>CONTROL</span></div>
+<div class="section-label">WORKSPACE</div>
+<nav>
+<button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)">◈ Dashboard</button>
+<button class="nav-btn" data-page="clients" onclick="showPage('clients',this)">♙ Клиенттер</button>
+<button class="nav-btn" data-page="staff" onclick="showPage('staff',this)">♧ Қызметкерлер</button>
+<button class="nav-btn" data-page="services" onclick="showPage('services',this)">◇ Қызметтер</button>
+<button class="nav-btn" data-page="booking" onclick="showPage('booking',this)">▦ Брондау</button>
+<div class="section-label">MANAGEMENT</div>
+<button class="nav-btn" data-page="finance" onclick="showPage('finance',this)">↗ Қаржы</button>
+<button class="nav-btn" data-page="analytics" onclick="showPage('analytics',this)">▥ Аналитика</button>
+<button class="nav-btn" data-page="settings" onclick="showPage('settings',this)">⚙ Баптаулар</button>
+</nav>
+<div class="profile">
+<div class="avatar" id="profileAvatar">BC</div>
+<div><b id="profileName" style="font-size:12px">Business Owner</b><small id="profileEmail"></small></div>
+</div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <h2 id="pageTitle">Dashboard</h2>
-  <div class="top-actions">
-    <button class="btn secondary" onclick="alert('Хабарламалар әзірге демо режимде')">♧</button>
-    <button class="btn" onclick="openModal()">+ Қосу</button>
-    <button class="btn secondary" onclick="logout()">Шығу</button>
-  </div>
+<h2 id="pageTitle">Dashboard</h2>
+<div class="top-actions">
+<select id="companySelect" class="company-select" onchange="switchCompany(this.value)"></select>
+<button class="btn secondary" onclick="showCompanySetup()">+ Компания</button>
+<button class="btn secondary" onclick="logout()">Шығу</button>
+</div>
 </header>
 
+<div id="companySetup" class="setup-wrap hidden">
+<div class="card">
+<h1>Компания құру</h1>
+<p class="muted" style="margin-bottom:22px">Бизнесіңіздің атауын енгізіңіз. Кейін бірнеше компания қоса аласыз.</p>
+<form id="companyForm">
+<label>Компания атауы</label>
+<input id="newCompanyName" required placeholder="Мысалы: ABS DETAILING">
+<label>Телефон</label>
+<input id="newCompanyPhone" placeholder="+7 777 000 00 00">
+<label>Мекенжай</label>
+<input id="newCompanyAddress" placeholder="Қала, мекенжай">
+<button class="btn" style="width:100%">Компания құру</button>
+</form>
+<div id="companyMessage" class="message"></div>
+</div>
+</div>
+
+<div id="workspace" class="hidden">
 <section class="page active" id="dashboard">
-  <div class="welcome">
-    <h1>Қош келдіңіз! 👋</h1>
-    <p>Сіздің бизнесіңіздің бүгінгі жағдайы.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="card-label">Жалпы табыс</div><div class="card-value" id="totalIncome">0 ₸</div><div class="change">↑ Табыс есебі</div></div>
-    <div class="card"><div class="card-label">Клиенттер</div><div class="card-value" id="clientCount">0</div><div class="change">Тіркелген клиенттер</div></div>
-    <div class="card"><div class="card-label">Қызметкерлер</div><div class="card-value" id="staffCount">0</div><div class="change">Команда</div></div>
-    <div class="card"><div class="card-label">Брондаулар</div><div class="card-value" id="bookingCount">0</div><div class="change">Барлық жазылулар</div></div>
-  </div>
-  <div class="content-grid">
-    <div class="card">
-      <div class="panel-title"><h3>Бизнес белсенділігі</h3><span>Демо статистика</span></div>
-      <div class="chart">
-        <div class="bar" style="height:30%"></div>
-        <div class="bar" style="height:48%"></div>
-        <div class="bar" style="height:40%"></div>
-        <div class="bar" style="height:70%"></div>
-        <div class="bar" style="height:55%"></div>
-        <div class="bar" style="height:85%"></div>
-        <div class="bar" style="height:65%"></div>
-      </div>
-      <div class="days"><span>Дс</span><span>Сс</span><span>Ср</span><span>Бс</span><span>Жм</span><span>Сн</span><span>Жс</span></div>
-    </div>
-    <div class="card">
-      <div class="panel-title"><h3>Соңғы әрекеттер</h3><span>LIVE</span></div>
-      <div id="activityList"><div class="empty">Әзірге әрекеттер жоқ</div></div>
-    </div>
-  </div>
+<div class="welcome"><h1>Қош келдіңіз! 👋</h1><p class="muted">Компанияңыздың нақты көрсеткіштері.</p></div>
+<div class="grid">
+<div class="card"><div class="card-label">Жалпы кіріс</div><div class="card-value" id="totalIncome">0 ₸</div></div>
+<div class="card"><div class="card-label">Клиенттер</div><div class="card-value" id="clientCount">0</div></div>
+<div class="card"><div class="card-label">Қызметкерлер</div><div class="card-value" id="staffCount">0</div></div>
+<div class="card"><div class="card-label">Брондаулар</div><div class="card-value" id="bookingCount">0</div></div>
+</div>
+<div class="content-grid">
+<div class="card"><div class="panel-title"><h3>Қаржы қорытындысы</h3></div>
+<p class="muted">Кіріс: <b id="dashIncome">0 ₸</b></p>
+<p class="muted" style="margin-top:12px">Шығыс: <b id="dashExpense">0 ₸</b></p>
+<p style="margin-top:12px">Таза пайда: <b id="dashProfit">0 ₸</b></p>
+</div>
+<div class="card"><div class="panel-title"><h3>Соңғы әрекеттер</h3></div><div id="activityList" class="muted">Деректер жүктелуде...</div></div>
+</div>
 </section>
 
 <section class="page" id="clients">
-  <div class="panel-title"><h3>Клиенттер базасы</h3><button class="btn" onclick="openModal('client')">+ Клиент қосу</button></div>
-  <div class="card table-wrap"><table><thead><tr><th>АТЫ</th><th>ТЕЛЕФОН</th><th>СТАТУС</th></tr></thead><tbody id="clientTable"><tr><td colspan="3" class="empty">Клиенттер әлі жоқ</td></tr></tbody></table></div>
+<div class="panel-title"><h3>Клиенттер базасы</h3><button class="btn" onclick="openModal('client')">+ Клиент қосу</button></div>
+<div class="card table-wrap"><table><thead><tr><th>АТЫ</th><th>ТЕЛЕФОН</th><th>EMAIL</th><th></th></tr></thead><tbody id="clientTable"></tbody></table></div>
 </section>
 
 <section class="page" id="staff">
-  <div class="panel-title"><h3>Қызметкерлер</h3><button class="btn" onclick="openModal('staff')">+ Қызметкер қосу</button></div>
-  <div class="card table-wrap"><table><thead><tr><th>АТЫ</th><th>МАМАНДЫҒЫ</th><th>СТАТУС</th></tr></thead><tbody id="staffTable"><tr><td colspan="3" class="empty">Команда әзірге бос</td></tr></tbody></table></div>
+<div class="panel-title"><h3>Қызметкерлер</h3><button class="btn" onclick="openModal('staff')">+ Қызметкер қосу</button></div>
+<div class="card table-wrap"><table><thead><tr><th>АТЫ</th><th>МАМАНДЫҒЫ</th><th>ЖАЛАҚЫ</th><th>СТАТУС</th><th></th></tr></thead><tbody id="staffTable"></tbody></table></div>
 </section>
 
 <section class="page" id="services">
-  <div class="panel-title"><h3>Қызметтер</h3><button class="btn" onclick="openModal('service')">+ Қызмет қосу</button></div>
-  <div class="card table-wrap"><table><thead><tr><th>ҚЫЗМЕТ</th><th>БАҒАСЫ</th><th>СТАТУС</th></tr></thead><tbody id="serviceTable"><tr><td colspan="3" class="empty">Қызметтер әлі жоқ</td></tr></tbody></table></div>
+<div class="panel-title"><h3>Қызметтер</h3><button class="btn" onclick="openModal('service')">+ Қызмет қосу</button></div>
+<div class="card table-wrap"><table><thead><tr><th>ҚЫЗМЕТ</th><th>СИПАТТАМА</th><th>БАҒАСЫ</th><th></th></tr></thead><tbody id="serviceTable"></tbody></table></div>
 </section>
 
 <section class="page" id="booking">
-  <div class="panel-title"><h3>Брондау жүйесі</h3><button class="btn" onclick="openModal('booking')">+ Жазылу</button></div>
-  <div class="card table-wrap"><table><thead><tr><th>КЛИЕНТ</th><th>ҚЫЗМЕТ</th><th>КҮНІ</th></tr></thead><tbody id="bookingTable"><tr><td colspan="3" class="empty">Жазылулар әлі жоқ</td></tr></tbody></table></div>
+<div class="panel-title"><h3>Брондау жүйесі</h3><button class="btn" onclick="openModal('booking')">+ Жазылу</button></div>
+<div class="card table-wrap"><table><thead><tr><th>КЛИЕНТ</th><th>ТЕЛЕФОН</th><th>ҚЫЗМЕТ</th><th>КҮНІ</th><th>СТАТУС</th><th></th></tr></thead><tbody id="bookingTable"></tbody></table></div>
 </section>
 
 <section class="page" id="finance">
-  <div class="welcome"><h1>Қаржы</h1><p>Бизнесіңіздің қаржылық жағдайы.</p></div>
-  <div class="grid">
-    <div class="card"><div class="card-label">Кіріс</div><div class="card-value" id="income">0 ₸</div></div>
-    <div class="card"><div class="card-label">Шығыс</div><div class="card-value" id="expense">0 ₸</div></div>
-    <div class="card"><div class="card-label">Таза пайда</div><div class="card-value" id="profit">0 ₸</div></div>
-    <div class="card"><div class="card-label">Транзакциялар</div><div class="card-value" id="transactionCount">0</div></div>
-  </div>
-  <div style="margin-top:20px" class="card">
-    <h3 style="margin-bottom:18px">Қаржылық операция</h3>
-    <button class="btn" onclick="openModal('income')">+ Кіріс</button>
-    <button class="btn secondary" onclick="openModal('expense')">− Шығыс</button>
-  </div>
+<div class="welcome"><h1>Қаржы</h1><p class="muted">Компанияның қаржылық есебі.</p></div>
+<div class="grid">
+<div class="card"><div class="card-label">Кіріс</div><div class="card-value" id="income">0 ₸</div></div>
+<div class="card"><div class="card-label">Шығыс</div><div class="card-value" id="expense">0 ₸</div></div>
+<div class="card"><div class="card-label">Таза пайда</div><div class="card-value" id="profit">0 ₸</div></div>
+<div class="card"><div class="card-label">Операциялар</div><div class="card-value" id="transactionCount">0</div></div>
+</div>
+<div class="panel-title" style="margin-top:22px"><h3>Қаржылық операциялар</h3>
+<div><button class="btn" onclick="openModal('income')">+ Кіріс</button>
+<button class="btn secondary" onclick="openModal('expense')">− Шығыс</button></div></div>
+<div class="card table-wrap"><table><thead><tr><th>ТҮРІ</th><th>СИПАТТАМА</th><th>СОМА</th><th>КҮНІ</th><th></th></tr></thead><tbody id="financeTable"></tbody></table></div>
 </section>
 
 <section class="page" id="analytics">
-  <div class="welcome"><h1>Аналитика</h1><p>Бизнес көрсеткіштері мен нәтижелер.</p></div>
-  <div class="card"><h3>Жалпы статистика</h3>
-    <p class="muted" style="margin-top:15px">Клиенттер: <b id="aClients">0</b></p>
-    <p class="muted" style="margin-top:10px">Қызметкерлер: <b id="aStaff">0</b></p>
-    <p class="muted" style="margin-top:10px">Брондаулар: <b id="aBookings">0</b></p>
-  </div>
+<div class="welcome"><h1>Аналитика</h1><p class="muted">Компанияның жалпы көрсеткіштері.</p></div>
+<div class="card">
+<p>Клиенттер: <b id="aClients">0</b></p>
+<p style="margin-top:14px">Қызметкерлер: <b id="aStaff">0</b></p>
+<p style="margin-top:14px">Қызметтер: <b id="aServices">0</b></p>
+<p style="margin-top:14px">Брондаулар: <b id="aBookings">0</b></p>
+<p style="margin-top:14px">Таза пайда: <b id="aProfit">0 ₸</b></p>
+</div>
 </section>
 
 <section class="page" id="settings">
-  <div class="welcome"><h1>Баптаулар</h1><p>Компания ақпараты.</p></div>
-  <div class="card">
-    <label class="form-label">Компания атауы</label>
-    <input class="form-input" id="companyName" value="My Business">
-    <label class="form-label">Телефон</label>
-    <input class="form-input" placeholder="+7 777 000 00 00">
-    <button class="btn" onclick="alert('Баптаулар әзірге демо режимде')">Сақтау</button>
-  </div>
+<div class="welcome"><h1>Баптаулар</h1><p class="muted">Компания ақпараты.</p></div>
+<div class="card" style="max-width:550px">
+<form id="settingsForm">
+<label>Компания атауы</label><input id="settingName" required>
+<label>Телефон</label><input id="settingPhone">
+<label>Мекенжай</label><input id="settingAddress">
+<button class="btn">Сақтау</button>
+</form>
+<div id="settingsMessage" class="message"></div>
+</div>
 </section>
+</div>
 </main>
 </div>
 
+<!-- MODAL -->
 <div class="modal" id="modal">
- <div class="modal-box">
-  <h3 id="modalTitle">Жаңа жазба</h3>
-  <div id="modalFields"></div>
-  <div class="modal-actions">
-   <button class="btn secondary" onclick="closeModal()">Бас тарту</button>
-   <button class="btn" onclick="saveRecord()">Сақтау</button>
-  </div>
- </div>
+<div class="modal-box">
+<h3 id="modalTitle">Жаңа жазба</h3>
+<form id="recordForm">
+<div id="modalFields"></div>
+<div class="modal-actions">
+<button type="button" class="btn secondary" onclick="closeModal()">Бас тарту</button>
+<button class="btn">Сақтау</button>
+</div>
+</form>
+</div>
 </div>
 
 <script>
-const data={client:[],staff:[],service:[],booking:[],income:[],expense:[]};
-let currentType='client';
+const SUPABASE_URL="https://nlpqfxvrkybpsnphnnzv.supabase.co";
+const SUPABASE_KEY="sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- document.getElementById('pageTitle').textContent=({
- dashboard:'Dashboard',clients:'Клиенттер',staff:'Қызметкерлер',
- services:'Қызметтер',booking:'Брондау',finance:'Қаржы',
- analytics:'Аналитика',settings:'Баптаулар'
- })[id];
- update();
-}
+let currentUser=null;
+let currentCompany=null;
+let companies=[];
+let cache={clients:[],employees:[],services:[],bookings:[],transactions:[]};
+let currentType="";
 
-function openModal(type='client'){
- currentType=type;
- const config={
- client:['Клиент қосу',[['name','Клиент аты'],['phone','Телефон']]],
- staff:['Қызметкер қосу',[['name','Қызметкер аты'],['job','Мамандығы']]],
- service:['Қызмет қосу',[['name','Қызмет атауы'],['price','Бағасы (₸)']]],
- booking:['Жазылу қосу',[['name','Клиент аты'],['service','Қызмет'],['date','Күні мен уақыты']]],
- income:['Кіріс қосу',[['name','Түсініктеме'],['price','Сома (₸)']]],
- expense:['Шығыс қосу',[['name','Түсініктеме'],['price','Сома (₸)']]]
- };
- const [title,fields]=config[type];
- document.getElementById('modalTitle').textContent=title;
- document.getElementById('modalFields').innerHTML=fields.map(([key,label])=>
- `<label class="form-label">${label}</label><input class="form-input" id="field_${key}" ${key==='date'?'type="datetime-local"':''} ${key==='price'?'type="number" min="0"':''} placeholder="${label}">`
- ).join('');
- document.getElementById('modal').classList.add('open');
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("ru-RU")+" ₸";
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function message(id,text){$(id).textContent=text}
+function setAuthMode(register){
+ $("registerFields").classList.toggle("hidden",!register);
+ $("loginTab").classList.toggle("active",!register);
+ $("registerTab").classList.toggle("active",register);
+ $("authSubmit").textContent=register?"Тіркелу":"Кіру";
+ message("authMessage","");
 }
-function closeModal(){document.getElementById('modal').classList.remove('open')}
-function saveRecord(){
- const config={
- client:['name','phone'],staff:['name','job'],service:['name','price'],
- booking:['name','service','date'],income:['name','price'],expense:['name','price']
- };
- const values={};
- for(const key of config[currentType]){
-  const input=document.getElementById('field_'+key);
-  values[key]=input.value.trim();
-  if(!values[key]){alert('Барлық өрісті толтырыңыз');return}
+$("loginTab").onclick=()=>setAuthMode(false);
+$("registerTab").onclick=()=>setAuthMode(true);
+
+$("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ message("authMessage","Күте тұрыңыз...");
+ const email=$("authEmail").value.trim();
+ const password=$("authPassword").value;
+ let result;
+ if(!$("registerFields").classList.contains("hidden")){
+  const name=$("authName").value.trim();
+  if(!name){message("authMessage","Атыңызды енгізіңіз.");return}
+  result=await db.auth.signUp({
+   email,password,
+   options:{data:{full_name:name,account_type:$("authRole").value}}
+  });
+  if(result.error){message("authMessage",result.error.message);return}
+  if(!result.data.session){
+   message("authMessage","Тіркелу сәтті! Email поштаңызды ашып, аккаунтты растаңыз. Содан кейін кіріңіз.");
+   return;
+  }
+ }else{
+  result=await db.auth.signInWithPassword({email,password});
+  if(result.error){message("authMessage",result.error.message);return}
  }
- data[currentType].push(values);
- closeModal();update();
-}
-function money(v){return Number(v||0).toLocaleString('ru-RU')+' ₸'}
-function renderTable(id,items,keys){
- document.getElementById(id).innerHTML=items.length?items.map(item=>
- '<tr>'+keys.map(k=>`<td>${escapeHTML(item[k]||'')}</td>`).join('')+'<td><span class="status">Белсенді</span></td></tr>'
- ).join(''):`<tr><td colspan="${keys.length+1}" class="empty">Әзірге дерек жоқ</td></tr>`;
-}
-function escapeHTML(v){
- return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-}
-function update(){
- document.getElementById('clientCount').textContent=data.client.length;
- document.getElementById('staffCount').textContent=data.staff.length;
- document.getElementById('bookingCount').textContent=data.booking.length;
- renderTable('clientTable',data.client,['name','phone']);
- renderTable('staffTable',data.staff,['name','job']);
- renderTable('serviceTable',data.service,['name','price']);
- renderTable('bookingTable',data.booking,['name','service','date']);
- let inc=data.income.reduce((s,x)=>s+Number(x.price),0);
- let exp=data.expense.reduce((s,x)=>s+Number(x.price),0);
- document.getElementById('income').textContent=money(inc);
- document.getElementById('expense').textContent=money(exp);
- document.getElementById('profit').textContent=money(inc-exp);
- document.getElementById('totalIncome').textContent=money(inc);
- document.getElementById('transactionCount').textContent=data.income.length+data.expense.length;
- document.getElementById('aClients').textContent=data.client.length;
- document.getElementById('aStaff').textContent=data.staff.length;
- document.getElementById('aBookings').textContent=data.booking.length;
- document.getElementById('activityList').innerHTML=data.client.concat(data.staff,data.service,data.booking).length?
- '<div class="activity"><div class="dot"></div><div><b>Жаңа жазбалар қосылды</b><p>Жүйе деректері жаңартылды</p></div></div>':
- '<div class="empty">Әзірге әрекеттер жоқ</div>';
-}
-update();
-</script>
+ await startApp();
+};
 
-<!-- SUPABASE LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- SUPABASE AUTHENTICATION -->
-<script>
-const SUPABASE_URL = "https://nlpqfxvrkybpsnphnnzv.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F";
-
-let supabaseClient = null;
-
-const authScreen = document.getElementById("authScreen");
-const ownerApp = document.getElementById("ownerApp");
-const clientPortal = document.getElementById("clientPortal");
-const authForm = document.getElementById("authForm");
-const authName = document.getElementById("authName");
-const authEmail = document.getElementById("authEmail");
-const authPassword = document.getElementById("authPassword");
-const authRole = document.getElementById("authRole");
-const authMessage = document.getElementById("authMessage");
-const authSubmit = document.getElementById("authSubmit");
-const loginTab = document.getElementById("loginTab");
-const registerTab = document.getElementById("registerTab");
-let isRegisterMode = false;
-
-function showAuthMessage(message, error = false) {
-    authMessage.textContent = message;
-    authMessage.style.color = error ? "#ff5b5b" : "#38d996";
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
 }
 
-function switchAuthMode(register) {
-    isRegisterMode = register;
-
-    authName.style.display = register ? "block" : "none";
-
-    loginTab.classList.toggle("active", !register);
-    registerTab.classList.toggle("active", register);
-
-    authSubmit.textContent = register ? "Тіркелу" : "Кіру";
-    showAuthMessage("");
+async function startApp(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user)return;
+ currentUser=user;
+ const meta=user.user_metadata||{};
+ const {data:profile}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ const accountType=profile?.account_type||meta.account_type||"client";
+ if(!profile){
+  await db.from("profiles").upsert({
+   id:user.id,role:accountType,account_type:accountType,
+   full_name:meta.full_name||"",phone:""
+  });
+ }
+ $("authScreen").style.display="none";
+ if(accountType!=="owner"){
+  $("clientPortal").style.display="block";
+  $("clientEmail").textContent=user.email;
+  return;
+ }
+ $("ownerApp").style.display="block";
+ $("profileName").textContent=profile?.full_name||meta.full_name||"Бизнес иесі";
+ $("profileEmail").textContent=user.email||"";
+ $("profileAvatar").textContent=($("profileName").textContent[0]||"B").toUpperCase();
+ await loadCompanies();
 }
 
-loginTab.addEventListener("click", () => switchAuthMode(false));
-registerTab.addEventListener("click", () => switchAuthMode(true));
-
-async function initSupabase() {
-    if (!window.supabase) {
-        showAuthMessage("Supabase кітапханасы жүктелмеді.", true);
-        return;
-    }
-
-    if (!SUPABASE_KEY.startsWith("sb_publishable_")) {
-        showAuthMessage("Supabase кілтін тексер.", true);
-        return;
-    }
-
-    supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
-    authForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        const email = authEmail.value.trim();
-        const password = authPassword.value;
-        const name = authName.value.trim();
-        const role = authRole.value;
-
-        authSubmit.disabled = true;
-        showAuthMessage("Күте тұр...");
-
-        try {
-            let result;
-
-            if (isRegisterMode) {
-                if (!name) {
-                    showAuthMessage("Атыңды енгіз.", true);
-                    return;
-                }
-
-                result = await supabaseClient.auth.signUp({
-                    email,
-                    password,
-                    options: {
-                        data: {
-                            full_name: name,
-                            role: role
-                        }
-                    }
-                });
-            } else {
-                result = await supabaseClient.auth.signInWithPassword({
-                    email,
-                    password
-                });
-            }
-
-            if (result.error) throw result.error;
-
-            if (isRegisterMode && !result.data.session) {
-                showAuthMessage("Поштаңа растау сілтемесі жіберілді.");
-                return;
-            }
-
-            const user = result.data.user;
-            const userRole = user.user_metadata?.role || role;
-
-            authScreen.style.display = "none";
-
-            if (userRole === "client") {
-                clientPortal.style.display = "block";
-                ownerApp.style.display = "none";
-            } else {
-                ownerApp.style.display = "block";
-                clientPortal.style.display = "none";
-            }
-
-            showAuthMessage("");
-        } catch (error) {
-            showAuthMessage(error.message || "Қате пайда болды.", true);
-        } finally {
-            authSubmit.disabled = false;
-        }
-    });
-
-    const { data } = await supabaseClient.auth.getSession();
-
-    if (data.session) {
-        const role = data.session.user.user_metadata?.role || "owner";
-
-        authScreen.style.display = "none";
-
-        if (role === "client") {
-            clientPortal.style.display = "block";
-        } else {
-            ownerApp.style.display = "block";
-        }
-    }
+async function loadCompanies(){
+ const {data,error}=await db.from("companies")
+  .select("*").order("created_at",{ascending:true});
+ if(error){alert("Компанияларды жүктеу қатесі: "+error.message);return}
+ companies=data||[];
+ const select=$("companySelect");
+ select.innerHTML=companies.map(c=>
+  `<option value="${safe(c.id)}">${safe(c.name||"Атаусыз компания")}</option>`
+ ).join("");
+ if(!companies.length){
+  $("workspace").classList.add("hidden");
+  $("companySetup").classList.remove("hidden");
+  select.classList.add("hidden");
+  return;
+ }
+ select.classList.remove("hidden");
+ $("companySetup").classList.add("hidden");
+ $("workspace").classList.remove("hidden");
+ currentCompany=companies.find(c=>c.id===currentCompany?.id)||companies[0];
+ select.value=currentCompany.id;
+ await loadAll();
 }
 
-initSupabase();
-</script>
+async function switchCompany(id){
+ currentCompany=companies.find(c=>c.id===id);
+ if(currentCompany)await loadAll();
+}
+
+function showCompanySetup(){
+ $("companySetup").classList.remove("hidden");
+ $("workspace").classList.add("hidden");
+ $("newCompanyName").value="";
+}
+
+$("companyForm").onsubmit=async e=>{
+ e.preventDefault();
+ const name=$("newCompanyName").value.trim();
+ if(!name)return;
+ message("companyMessage","Компания құрылуда...");
+ const {data,error}=await db.from("companies").insert({
+  owner_id:currentUser.id,name,
+  phone:$("newCompanyPhone").value.trim(),
+  address:$("newCompanyAddress").value.trim()
+ }).select().single();
+ if(error){message("companyMessage","Қате: "+error.message);return}
+ currentCompany=data;
+ await loadCompanies();
+};
+
+async function loadAll(){
+ if(!currentCompany)return;
+ $("pageTitle").textContent="Dashboard";
+ const id=currentCompany.id;
+ const results=await Promise.all([
+  db.from("clients").select("*").eq("company_id",id).order("created_at",{ascending:false}),
+  db.from("employees").select("*").eq("company_id",id).order("created_at",{ascending:false}),
+  db.from("services").select("*").eq("company_id",id).order("created_at",{ascending:false}),
+  db.from("booking_requests").select("*").eq("company_id",id).order("created_at",{ascending:false}),
+  db.from("transactions").select("*").eq("company_id",id).order("created_at",{ascending:false})
+ ]);
+ const names=["clients","employees","services","bookings","transactions"];
+ for(let i=0;i<results.length;i++){
+  if(results[i].error){
+   console.error(names[i],results[i].error.message);
+   cache[names[i]]=[];
+  }else cache[names[i]]=results[i].data||[];
+ }
+ renderAll();
+ $("settingName").value=currentCompany.name||"";
+ $("settingPhone").value=currentCompany.phone||"";
+ $("settingAddress").value=currentCompany.address||"";
+}
+
+function renderTable(id,items,columns,table){
+ const body=$(id);
+ if(!items.length){body.innerHTML=`<tr><td class="empty" colspan="${columns.length+1}">Әзірге дерек жоқ</td></tr>`;return}
+ body.innerHTML=items.map(item=>
+  `<tr>${columns.map(c=>`<td>${safe(c.value(item))}</td>`).join("")}
+  <td><button class="delete-btn" onclick="deleteRecord('${table}','${safe(item.id)}')">Жою</button></td></tr>`
+ ).join("");
+}
+
+function renderAll(){
+ const c=cache;
+ renderTable("clientTable",c.clients,[
+  {value:x=>x.full_name},{value:x=>x.phone},{value:x=>x.email}
+ ],"clients");
+ renderTabl
