@@ -2,655 +2,550 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIZZCONTROL — Business Management</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
---bg:#090b10;
---panel:#11151e;
---panel2:#171d28;
---line:#252c39;
---text:#f3f5fa;
---muted:#929bad;
---orange:#ff8a32;
---green:#29c985;
---red:#ff5c68;
+--bg:#090b10;--panel:#11151e;--panel2:#171d28;
+--line:#252c39;--text:#f4f6fa;--muted:#8993a5;
+--orange:#ff8a32;--green:#24c78a;--red:#ff5d68;
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-#authPage{
-min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:20px;
-}
-.auth-card{
-width:100%;max-width:420px;background:var(--panel);
-border:1px solid var(--line);border-radius:20px;
-padding:28px;
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.auth{max-width:430px;margin:65px auto;padding:22px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--orange)}
-.subtitle{color:var(--muted);margin:10px 0 25px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:18px;margin-bottom:15px}
+h1,h2,h3{margin-top:0}
+.muted{color:var(--muted);font-size:13px}
 input,select,textarea{
-width:100%;padding:13px;margin:7px 0;
-background:var(--bg);color:var(--text);
-border:1px solid var(--line);border-radius:9px;
-outline:none;
+width:100%;padding:13px;margin:7px 0 13px;
+border-radius:9px;border:1px solid var(--line);
+background:#0c1018;color:white;outline:none
 }
-input:focus,select:focus,textarea:focus{
-border-color:var(--orange);
-}
-.btn{
-border:0;border-radius:9px;padding:13px 17px;
-background:var(--orange);color:#17110b;
-font-weight:bold;
-}
-.btn-secondary{
-background:var(--panel2);color:var(--text);
-border:1px solid var(--line);
-}
-.btn-block{width:100%;margin-top:12px}
+textarea{min-height:75px;resize:vertical}
+button.primary{background:var(--orange);color:#17100a;
+border:0;border-radius:9px;padding:13px 17px;font-weight:bold}
+button.secondary{background:var(--panel2);color:white;
+border:1px solid var(--line);border-radius:9px;padding:11px}
+button.danger{background:#3a171c;color:#ff9ca3;
+border:1px solid #673039;border-radius:9px;padding:9px}
+button:disabled{opacity:.5}
+.auth button{width:100%}
 .tabs{display:flex;gap:8px;margin:15px 0}
 .tabs button{flex:1}
-.message{font-size:13px;color:var(--orange);margin-top:12px}
+.tabs button.active{background:var(--orange);color:#17100a}
 #app{display:none;min-height:100vh}
-.sidebar{
-position:fixed;left:0;top:0;bottom:0;width:245px;
+.sidebar{width:235px;position:fixed;top:0;bottom:0;
 background:var(--panel);border-right:1px solid var(--line);
-padding:22px;overflow:auto;
+padding:20px;overflow:auto}
+.nav{display:block;width:100%;text-align:left;margin:6px 0;
+padding:12px;border:0;border-radius:9px;background:transparent;
+color:#aeb7c7}
+.nav.active,.nav:hover{background:#25202a;color:var(--orange)}
+.main{margin-left:235px;padding:25px;max-width:1400px}
+.top{display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:17px}
+.stat strong{font-size:25px;display:block;margin-top:9px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);
+font-size:13px}
+th{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.tag{padding:5px 8px;border-radius:7px;background:#242b38;
+font-size:11px}
+.notice{padding:12px;border-radius:9px;margin:10px 0;
+background:#192c27;color:#8ce3be;font-size:13px}
+.error{background:#351b20;color:#ff9ca3}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){
+.sidebar{position:static;width:100%;height:auto;
+border-right:0;border-bottom:1px solid var(--line)}
+.sidebar .nav{display:inline-block;width:auto}
+.main{margin:0;padding:15px}
+.grid{grid-template-columns:1fr 1fr}
 }
-.side-logo{font-size:23px;font-weight:900;margin-bottom:30px}
-.side-logo span{color:var(--orange)}
-.nav button{
-display:block;width:100%;text-align:left;
-padding:13px;margin:5px 0;background:transparent;
-color:var(--muted);border:0;border-radius:9px;
-}
-.nav button.active,.nav button:hover{
-background:var(--panel2);color:var(--orange);
-}
-.main{margin-left:245px;padding:28px}
-.topbar{
-display:flex;justify-content:space-between;
-align-items:center;gap:12px;margin-bottom:25px;
-}
-h1{font-size:26px;margin:0}
-.muted{color:var(--muted)}
-.cards{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-gap:14px;margin:20px 0;
-}
-.card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:14px;padding:20px;min-width:0;
-}
-.card small{color:var(--muted)}
-.card strong{display:block;font-size:25px;margin-top:12px}
-.section{
-background:var(--panel);border:1px solid var(--line);
-border-radius:14px;padding:20px;margin:18px 0;
-}
-.section-head{
-display:flex;justify-content:space-between;
-align-items:center;gap:12px;flex-wrap:wrap;
-}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{
-padding:13px;text-align:left;
-border-bottom:1px solid var(--line);
-}
-th{color:var(--muted);font-size:12px}
-.table-wrap{overflow-x:auto}
-.form-grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px;
-}
-.form-grid button{align-self:center}
-.status{color:var(--green)}
-@media(max-width:850px){
-.sidebar{position:relative;width:100%;height:auto}
-.nav{display:flex;overflow-x:auto}
-.nav button{min-width:125px}
-.main{margin-left:0;padding:15px}
-.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:480px){
-.cards{grid-template-columns:1fr 1fr}
-.form-grid{grid-template-columns:1fr}
+@media(max-width:450px){
+.grid,.formgrid{grid-template-columns:1fr}
+.auth{margin:20px auto}
 }
 </style>
 </head>
 <body>
 
-<div id="authPage">
-  <div class="auth-card">
-    <div class="logo">BIZZ<span>CONTROL</span></div>
-    <div class="subtitle">Business management platform</div>
-
-    <div class="tabs">
-      <button class="btn" onclick="setAuthMode('login')">Кіру</button>
-      <button class="btn btn-secondary" onclick="setAuthMode('register')">Тіркелу</button>
-    </div>
-
-    <form id="authForm">
-      <input id="email" type="email" placeholder="Email" required>
-      <input id="password" type="password" placeholder="Құпиясөз" required minlength="6">
-
-      <div id="registerFields" class="hidden">
-        <input id="fullName" placeholder="Аты-жөніңіз">
-        <select id="accountType">
-          <option value="owner">Бизнес иесі</option>
-          <option value="client">Клиент</option>
-        </select>
-      </div>
-
-      <button class="btn btn-block" id="authButton" type="submit">Кіру</button>
-    </form>
-    <div id="authMessage" class="message"></div>
+<section class="auth" id="authPage">
+ <div class="logo">BIZZ<span>CONTROL</span></div>
+ <p class="muted">Бизнесіңді бір жерден басқар.</p>
+ <div class="card">
+  <div class="tabs">
+   <button class="secondary active" id="loginTab">Кіру</button>
+   <button class="secondary" id="registerTab">Тіркелу</button>
   </div>
-</div>
+  <form id="authForm">
+   <div id="nameField" class="hidden">
+    <label>Аты-жөнің</label>
+    <input id="fullName" placeholder="Аты-жөнің">
+   </div>
+   <label>Email</label>
+   <input id="email" type="email" required placeholder="email@example.com">
+   <label>Құпиясөз</label>
+   <input id="password" type="password" required minlength="6">
+   <div id="typeField" class="hidden">
+    <label>Аккаунт түрі</label>
+    <select id="accountType">
+     <option value="owner">Бизнес иесі</option>
+     <option value="client">Клиент</option>
+    </select>
+   </div>
+   <button class="primary" id="authButton">Кіру</button>
+  </form>
+  <div id="authMessage" class="muted"></div>
+ </div>
+</section>
 
 <div id="app">
-  <aside class="sidebar">
-    <div class="side-logo">BIZZ<span>CONTROL</span></div>
-    <div class="nav" id="navigation">
-      <button class="active" onclick="showPage('dashboard',this)">Басты бет</button>
-      <button onclick="showPage('clients',this)">Клиенттер</button>
-      <button onclick="showPage('employees',this)">Қызметкерлер</button>
-      <button onclick="showPage('services',this)">Қызметтер</button>
-      <button onclick="showPage('bookings',this)">Броньдар</button>
-      <button onclick="showPage('transactions',this)">Қаржы</button>
-      <button onclick="showPage('settings',this)">Баптаулар</button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="topbar">
-      <div>
-        <h1 id="pageTitle">Басты бет</h1>
-        <div class="muted" id="userLabel"></div>
-      </div>
-      <button class="btn btn-secondary" onclick="logout()">Шығу</button>
-    </div>
-
-    <div id="dashboard" class="page">
-      <div class="cards">
-        <div class="card"><small>Клиенттер</small><strong id="statClients">0</strong></div>
-        <div class="card"><small>Қызметкерлер</small><strong id="statEmployees">0</strong></div>
-        <div class="card"><small>Қызметтер</small><strong id="statServices">0</strong></div>
-        <div class="card"><small>Түсім</small><strong id="statIncome">0 ₸</strong></div>
-      </div>
-      <div class="section">
-        <h2>Соңғы броньдар</h2>
-        <div id="recentBookings" class="muted">Жүктелуде...</div>
-      </div>
-    </div>
-
-    <div id="clients" class="page hidden">
-      <div class="section">
-        <div class="section-head"><h2>Клиенттер</h2></div>
-        <form id="clientForm" class="form-grid">
-          <input id="clientName" placeholder="Клиент аты" required>
-          <input id="clientPhone" placeholder="Телефон">
-          <input id="clientEmail" type="email" placeholder="Email">
-          <button class="btn" type="submit">Клиент қосу</button>
-        </form>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Аты</th><th>Телефон</th><th>Email</th></tr></thead>
-          <tbody id="clientsTable"></tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div id="employees" class="page hidden">
-      <div class="section">
-        <h2>Қызметкерлер</h2>
-        <form id="employeeForm" class="form-grid">
-          <input id="employeeName" placeholder="Қызметкер аты" required>
-          <input id="employeePhone" placeholder="Телефон">
-          <input id="employeePosition" placeholder="Мамандығы">
-          <button class="btn" type="submit">Қызметкер қосу</button>
-        </form>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Аты</th><th>Телефон</th><th>Мамандығы</th></tr></thead>
-          <tbody id="employeesTable"></tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div id="services" class="page hidden">
-      <div class="section">
-        <h2>Қызметтер</h2>
-        <form id="serviceForm" class="form-grid">
-          <input id="serviceName" placeholder="Қызмет атауы" required>
-          <input id="servicePrice" type="number" placeholder="Бағасы ₸" required>
-          <input id="serviceDuration" type="number" placeholder="Ұзақтығы (минут)">
-          <button class="btn" type="submit">Қызмет қосу</button>
-        </form>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Қызмет</th><th>Бағасы</th><th>Ұзақтығы</th></tr></thead>
-          <tbody id="servicesTable"></tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div id="bookings" class="page hidden">
-      <div class="section">
-        <h2>Броньдар</h2>
-        <form id="bookingForm" class="form-grid">
-          <input id="bookingClient" placeholder="Клиент аты" required>
-          <input id="bookingPhone" placeholder="Телефон">
-          <select id="bookingService"><option value="">Қызмет таңдаңыз</option></select>
-          <input id="bookingDate" type="datetime-local" required>
-          <button class="btn" type="submit">Бронь жасау</button>
-        </form>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Клиент</th><th>Қызмет</th><th>Күні</th><th>Статус</th></tr></thead>
-          <tbody id="bookingsTable"></tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div id="transactions" class="page hidden">
-      <div class="section">
-        <h2>Қаржы операциялары</h2>
-        <form id="transactionForm" class="form-grid">
-          <input id="transactionTitle" placeholder="Операция атауы" required>
-          <input id="transactionAmount" type="number" placeholder="Сома ₸" required>
-          <select id="transactionType">
-            <option value="income">Кіріс</option>
-            <option value="expense">Шығыс</option>
-          </select>
-          <button class="btn" type="submit">Сақтау</button>
-        </form>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Атауы</th><th>Сома</th><th>Түрі</th></tr></thead>
-          <tbody id="transactionsTable"></tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <div id="settings" class="page hidden">
-      <div class="section">
-        <h2>Баптаулар</h2>
-        <p class="muted">Бизнес атауы</p>
-        <input id="companyName" placeholder="Бизнес атауы">
-        <button class="btn" onclick="saveCompany()">Сақтау</button>
-        <p id="settingsMessage" class="message"></p>
-      </div>
-    </div>
-  </main>
+ <aside class="sidebar">
+  <div class="logo">BIZZ<span>CONTROL</span></div>
+  <p class="muted" id="userLabel"></p>
+  <div id="ownerNav">
+   <button class="nav active" data-page="dashboard">▦ Басты бет</button>
+   <button class="nav" data-page="company">▣ Компания</button>
+   <button class="nav" data-page="clients">♙ Клиенттер</button>
+   <button class="nav" data-page="services">✦ Қызметтер</button>
+   <button class="nav" data-page="employees">♟ Қызметкерлер</button>
+   <button class="nav" data-page="bookings">▤ Броньдар</button>
+   <button class="nav" data-page="finance">₸ Қаржы</button>
+  </div>
+  <div id="clientNav" class="hidden">
+   <button class="nav active" data-page="catalog">Қызметтерді қарау</button>
+   <button class="nav" data-page="myBookings">Менің броньдарым</button>
+  </div>
+  <button class="nav" id="logoutButton">↪ Шығу</button>
+ </aside>
+ <main class="main">
+  <div class="top">
+   <div>
+    <h2 id="pageTitle">Басты бет</h2>
+    <div class="muted" id="companyLabel"></div>
+   </div>
+   <span class="tag">BIZZCONTROL</span>
+  </div>
+  <div id="pageContent"></div>
+  <div id="appMessage"></div>
+ </main>
 </div>
+
 <script>
-const SUPABASE_URL = "https://nlpqfxvrkybpsnphnnzv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F";
+const SUPABASE_URL="https://nlpqfxvrkybpsnphnnzv.supabase.co";
+const SUPABASE_KEY="sb_publishable_Kj8SBxH4a_5Havn1E69trw_DOQvUR-F";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null;
+let profile=null;
+let company=null;
+let data={clients:[],services:[],employees:[],bookings:[],transactions:[]};
+let page="dashboard";
+let authMode="login";
 
-let currentUser = null;
-let profile = null;
-let companyId = null;
-let authMode = "login";
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+const money=value=>Number(value||0).toLocaleString("kk-KZ")+" ₸";
 
-let data = {
-  clients: [],
-  employees: [],
-  services: [],
-  bookings: [],
-  transactions: []
-};
-
-const $ = id => document.getElementById(id);
-
-function message(id, text, error = false) {
-  const el = $(id);
-  if (!el) return;
-  el.textContent = text;
-  el.style.color = error ? "#ff5c68" : "#29c985";
+function message(text,error=false){
+ $("appMessage").innerHTML=text?
+ `<div class="notice ${error?"error":""}">${esc(text)}</div>`:"";
 }
-
-function setAuthMode(mode) {
-  authMode = mode;
-  $("registerFields").classList.toggle("hidden", mode !== "register");
-  $("authButton").textContent = mode === "register" ? "Тіркелу" : "Кіру";
-  message("authMessage", "");
+function authMessage(text,error=false){
+ $("authMessage").innerHTML=
+ `<div class="notice ${error?"error":""}">${esc(text)}</div>`;
 }
+function setAuthMode(mode){
+ authMode=mode;
+ $("loginTab").classList.toggle("active",mode==="login");
+ $("registerTab").classList.toggle("active",mode==="register");
+ $("nameField").classList.toggle("hidden",mode==="login");
+ $("typeField").classList.toggle("hidden",mode==="login");
+ $("authButton").textContent=mode==="login"?"Кіру":"Тіркелу";
+ authMessage("");
+}
+$("loginTab").onclick=()=>setAuthMode("login");
+$("registerTab").onclick=()=>setAuthMode("register");
 
-$("authForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  $("authButton").disabled = true;
-  message("authMessage", "Күте тұрыңыз...");
-
-  try {
-    if (authMode === "register") {
-      const fullName = $("fullName").value.trim();
-      const accountType = $("accountType").value;
-
-      const { data: result, error } = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName,
-            account_type: accountType
-          }
-        }
-      });
-
-      if (error) throw error;
-
-      if (result.session) {
-        await startApp(result.session.user);
-      } else {
-        message("authMessage", "Тіркелу сәтті! Email-ді растаңыз.");
-      }
-    } else {
-      const { data: result, error } =
-        await db.auth.signInWithPassword({ email, password });
-
-      if (error) throw error;
-      await startApp(result.user);
-    }
-  } catch (error) {
-    message("authMessage", error.message, true);
-  } finally {
-    $("authButton").disabled = false;
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ $("authButton").disabled=true;
+ try{
+  if(authMode==="register"){
+   const full_name=$("fullName").value.trim();
+   const account_type=$("accountType").value;
+   if(!full_name)throw Error("Аты-жөніңді енгіз.");
+   const {data:result,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{full_name,account_type}}
+   });
+   if(error)throw error;
+   if(result.session){
+    await startApp(result.session.user);
+   }else{
+    authMessage("Тіркелу сәтті. Email-ға келген растау сілтемесін аш.");
+   }
+  }else{
+   const {data:result,error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await startApp(result.user);
   }
+ }catch(error){authMessage(error.message,true)}
+ finally{$("authButton").disabled=false}
 });
 
-async function startApp(user) {
-  currentUser = user;
-
-  const { data: row, error } = await db
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  profile = row;
-
-  if (!profile) {
-    const { data: created, error: createError } = await db
-      .from("profiles")
-      .insert({
-        id: user.id,
-        full_name: user.user_metadata?.full_name || user.email,
-        account_type: user.user_metadata?.account_type || "owner"
-      })
-      .select()
-      .single();
-
-    if (createError) throw createError;
-    profile = created;
-  }
-
-  $("authPage").style.display = "none";
-  $("app").style.display = "block";
-  $("userLabel").textContent = profile.full_name || user.email;
-
-  await loadCompanies();
+async function startApp(user){
+ currentUser=user;
+ const {data:row,error}=await db.from("profiles")
+ .select("*").eq("id",user.id).maybeSingle();
+ if(error)throw error;
+ profile=row;
+ if(!profile){
+  const {data:created,error:createError}=await db.from("profiles")
+  .insert({
+   id:user.id,
+   full_name:user.user_metadata?.full_name||user.email,
+   account_type:user.user_metadata?.account_type||"owner"
+  }).select().single();
+  if(createError)throw createError;
+  profile=created;
+ }
+ $("authPage").style.display="none";
+ $("app").style.display="block";
+ $("userLabel").textContent=profile.full_name||user.email;
+ const isClient=profile.account_type==="client";
+ $("ownerNav").classList.toggle("hidden",isClient);
+ $("clientNav").classList.toggle("hidden",!isClient);
+ if(isClient){
+  page="catalog";
+  await loadCatalog();
+ }else{
+  page="dashboard";
+  await loadCompany();
   await loadAll();
+ }
+ showPage(page);
 }
 
-async function logout() {
-  await db.auth.signOut();
-  location.reload();
+async function loadCompany(){
+ const {data:rows,error}=await db.from("companies")
+ .select("*").eq("owner_id",currentUser.id);
+ if(error)throw error;
+ company=rows?.[0]||null;
+ $("companyLabel").textContent=company?.name||"Компания әлі құрылмаған";
 }
 
-async function initializeApp() {
-  const { data: result, error } = await db.auth.getSession();
-  if (error) {
-    message("authMessage", error.message, true);
-    return;
+async function loadAll(){
+ if(!company)return;
+ const tables=["clients","services","employees","booking_requests","transactions"];
+ const results=await Promise.all(tables.map(async table=>{
+  const {data,error}=await db.from(table).select("*")
+  .eq("company_id",company.id).order("created_at",{ascending:false});
+  if(error)throw Error(table+": "+error.message);
+  return data||[];
+ }));
+ [data.clients,data.services,data.employees,data.bookings,data.transactions]=results;
+}
+
+async function loadCatalog(){
+ const {data:companies,error}=await db.from("companies")
+ .select("*").eq("is_public",true);
+ if(error)throw error;
+ data.publicCompanies=companies||[];
+}
+
+function navEvents(){
+ document.querySelectorAll(".nav[data-page]").forEach(button=>{
+  button.onclick=async()=>{
+   page=button.dataset.page;
+   try{
+    if(page==="catalog")await loadCatalog();
+    if(page==="myBookings")await loadMyBookings();
+    showPage(page);
+   }catch(error){message(error.message,true)}
+  };
+ });
+}
+navEvents();
+
+function showPage(name){
+ page=name;
+ document.querySelectorAll(".nav[data-page]").forEach(b=>
+ b.classList.toggle("active",b.dataset.page===name));
+ const titles={
+ dashboard:"Басты бет",company:"Компания",clients:"Клиенттер",
+ services:"Қызметтер",employees:"Қызметкерлер",
+ bookings:"Броньдар",finance:"Қаржы",
+ catalog:"Қызметтерді қарау",myBookings:"Менің броньдарым"
+ };
+ $("pageTitle").textContent=titles[name]||name;
+ message("");
+ const pages={
+ dashboard:dashboardPage,
+ company:companyPage,
+ clients:clientsPage,
+ services:servicesPage,
+ employees:employeesPage,
+ bookings:bookingsPage,
+ finance:financePage,
+ catalog:catalogPage,
+ myBookings:myBookingsPage
+ };
+ $("pageContent").innerHTML=pages[name]?pages[name]():"";
+ attachPageEvents();
+}
+
+function dashboardPage(){
+ if(!company)return `
+ <div class="card"><h3>Компанияны тіркеу</h3>
+ <p class="muted">Алдымен компания туралы мәлімет енгіз.</p>
+ <button class="primary" onclick="showPage('company')">Компания ашу</button></div>`;
+ const income=data.transactions.filter(t=>t.type==="income")
+ .reduce((s,t)=>s+Number(t.amount||0),0);
+ const expense=data.transactions.filter(t=>t.type==="expense")
+ .reduce((s,t)=>s+Number(t.amount||0),0);
+ return `
+ <div class="grid">
+  <div class="stat"><span class="muted">Клиенттер</span><strong>${data.clients.length}</strong></div>
+  <div class="stat"><span class="muted">Қызметтер</span><strong>${data.services.length}</strong></div>
+  <div class="stat"><span class="muted">Қызметкерлер</span><strong>${data.employees.length}</strong></div>
+  <div class="stat"><span class="muted">Броньдар</span><strong>${data.bookings.length}</strong></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="stat"><span class="muted">Жалпы кіріс</span><strong>${money(income)}</strong></div>
+  <div class="stat"><span class="muted">Жалпы шығыс</span><strong>${money(expense)}</strong></div>
+  <div class="stat"><span class="muted">Таза нәтиже</span><strong>${money(income-expense)}</strong></div>
+  <div class="stat"><span class="muted">Компания</span><strong style="font-size:17px">${esc(company.name)}</strong></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+ <h3>Соңғы броньдар</h3>${bookingTable(data.bookings.slice(0,5))}
+ </div>`;
+}
+
+function companyPage(){
+ return `<div class="card"><h3>Компания мәліметтері</h3>
+ <form id="companyForm">
+ <label>Компания атауы</label>
+ <input id="coName" required value="${esc(company?.name||"")}" placeholder="ABS DETAILING">
+ <label>Саласы</label>
+ <input id="coCategory" value="${esc(company?.category||"")}" placeholder="Детейлинг">
+ <label>Телефон</label>
+ <input id="coPhone" value="${esc(company?.phone||"")}" placeholder="+7...">
+ <label>Email</label>
+ <input id="coEmail" type="email" value="${esc(company?.email||"")}">
+ <label>Мекенжай</label>
+ <input id="coAddress" value="${esc(company?.address||"")}">
+ <label>Сипаттама</label>
+ <textarea id="coDescription">${esc(company?.description||"")}</textarea>
+ <label><input id="coPublic" type="checkbox" style="width:auto"
+ ${company?.is_public?"checked":""}> Клиенттерге ашық көрсету</label>
+ <button class="primary">Сақтау</button>
+ </form></div>`;
+}
+
+function clientsPage(){
+ return `<div class="card"><h3>Жаңа клиент</h3>
+ <form id="clientForm">
+ <div class="formgrid">
+ <div><label>Аты-жөні</label><input id="clName" required></div>
+ <div><label>Телефон</label><input id="clPhone"></div>
+ </div>
+ <label>Email</label><input id="clEmail" type="email">
+ <label>Ескертпе</label><textarea id="clNotes"></textarea>
+ <button class="primary">Клиент қосу</button>
+ </form></div>
+ <div class="card"><h3>Клиенттер тізімі</h3>
+ ${table(["Аты-жөні","Телефон","Email"],
+ data.clients.map(c=>[c.full_name,c.phone,c.email]))}</div>`;
+}
+
+function servicesPage(){
+ return `<div class="card"><h3>Жаңа қызмет</h3>
+ <form id="serviceForm">
+ <label>Қызмет атауы</label><input id="svName" required>
+ <div class="formgrid">
+ <div><label>Бағасы (₸)</label><input id="svPrice" type="number" min="0" required></div>
+ <div><label>Ұзақтығы (минут)</label><input id="svDuration" type="number" min="0"></div>
+ </div>
+ <label>Сипаттама</label><textarea id="svDescription"></textarea>
+ <button class="primary">Қызмет сақтау</button>
+ </form></div>
+ <div class="card"><h3>Қызметтер тізімі</h3>
+ ${table(["Қызмет","Бағасы","Ұзақтығы"],
+ data.services.map(s=>[s.name,money(s.price),(s.duration_minutes||s.duration||0)+" мин"]))}</div>`;
+}
+
+function employeesPage(){
+ return `<div class="card"><h3>Қызметкер қосу</h3>
+ <form id="employeeForm">
+ <label>Аты-жөні</label><input id="emName" required>
+ <div class="formgrid">
+ <div><label>Телефон</label><input id="emPhone"></div>
+ <div><label>Лауазымы</label><input id="emPosition"></div>
+ </div>
+ <label>Жалақы (₸)</label><input id="emSalary" type="number" min="0">
+ <button class="primary">Қызметкер қосу</button>
+ </form></div>
+ <div class="card"><h3>Қызметкерлер тізімі</h3>
+ ${table(["Аты-жөні","Телефон","Лауазымы","Жалақы"],
+ data.employees.map(e=>[e.full_name,e.phone,e.position,money(e.salary)]))}</div>`;
+}
+
+function bookingTable(rows){
+ if(!rows.length)return '<p class="muted">Броньдар әзірге жоқ.</p>';
+ return `<div class="tablewrap"><table><thead><tr>
+ <th>Клиент</th><th>Телефон</th><th>Күні</th><th>Статус</th><th>Әрекет</th>
+ </tr></thead><tbody>${rows.map(b=>`<tr>
+ <td>${esc(b.client_name||b.customer_name)}</td>
+ <td>${esc(b.client_phone||b.customer_phone)}</td>
+ <td>${esc(b.scheduled_at||b.requested_date||"")}</td>
+ <td><span class="tag">${esc(b.status||"pending")}</span></td>
+ <td><button class="secondary statusBtn" data-id="${esc(b.id)}">Аяқталды</button></td>
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+function bookingsPage(){
+ return `<div class="card"><h3>Броньдар</h3>
+ ${bookingTable(data.bookings)}</div>`;
+}
+
+function financePage(){
+ const income=data.transactions.filter(t=>t.type==="income")
+ .reduce((s,t)=>s+Number(t.amount||0),0);
+ const expense=data.transactions.filter(t=>t.type==="expense")
+ .reduce((s,t)=>s+Number(t.amount||0),0);
+ return `<div class="grid">
+ <div class="stat">Кіріс<strong>${money(income)}</strong></div>
+ <div class="stat">Шығыс<strong>${money(expense)}</strong></div>
+ <div class="stat">Қалдық<strong>${money(income-expense)}</strong></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Қаржылық жазба қосу</h3>
+ <form id="transactionForm">
+ <label>Атауы</label><input id="trTitle" required>
+ <div class="formgrid">
+ <div><label>Сома (₸)</label><input id="trAmount" type="number" min="1" required></div>
+ <div><label>Түрі</label><select id="trType">
+ <option value="income">Кіріс</option><option value="expense">Шығыс</option>
+ </select></div>
+ </div>
+ <label>Ескертпе</label><textarea id="trNotes"></textarea>
+ <button class="primary">Сақтау</button>
+ </form></div>
+ <div class="card"><h3>Барлық операциялар</h3>
+ ${table(["Атауы","Сома","Түрі"],
+ data.transactions.map(t=>[t.title,money(t.amount),t.type==="income"?"Кіріс":"Шығыс"]))}</div>`;
+}
+
+function catalogPage(){
+ const companies=data.publicCompanies||[];
+ if(!companies.length)return `<div class="card">Қазір ашық компаниялар жоқ.</div>`;
+ return companies.map(c=>`
+ <div class="card"><h3>${esc(c.name)}</h3>
+ <p class="muted">${esc(c.category)} · ${esc(c.address)}</p>
+ <p>${esc(c.description)}</p>
+ <button class="primary chooseCompany" data-id="${esc(c.id)}">Қызметтерді көру</button>
+ </div>`).join("");
+}
+
+async function loadMyBookings(){
+ const {data:rows,error}=await db.from("booking_requests")
+ .select("*").eq("customer_user_id",currentUser.id)
+ .order("created_at",{ascending:false});
+ if(error)throw error;
+ data.myBookings=rows||[];
+}
+function myBookingsPage(){
+ return `<div class="card"><h3>Менің броньдарым</h3>
+ ${table(["Компания","Қызмет","Күні","Статус"],
+ (data.myBookings||[]).map(b=>[
+ b.company_name||b.company_id,b.service_name||b.service_id,
+ b.scheduled_at||b.requested_date,b.status
+ ]))}</div>`;
+}
+
+function table(headers,rows){
+ if(!rows.length)return '<p class="muted">Әзірге мәлімет жоқ.</p>';
+ return `<div class="tablewrap"><table><thead><tr>
+ ${headers.map(h=>`<th>${esc(h)}</th>`).join("")}
+ </tr></thead><tbody>${rows.map(r=>`<tr>
+ ${r.map(v=>`<td>${esc(v)}</td>`).join("")}
+ </tr>`).join("")}</tbody></table></div>`;
+}
+
+function attachPageEvents(){
+ const companyForm=$("companyForm");
+ if(companyForm)companyForm.onsubmit=saveCompany;
+ const clientForm=$("clientForm");
+ if(clientForm)clientForm.onsubmit=saveClient;
+ const serviceForm=$("serviceForm");
+ if(serviceForm)serviceForm.onsubmit=saveService;
+ const employeeForm=$("employeeForm");
+ if(employeeForm)employeeForm.onsubmit=saveEmployee;
+ const transactionForm=$("transactionForm");
+ if(transactionForm)transactionForm.onsubmit=saveTransaction;
+ document.querySelectorAll(".statusBtn").forEach(b=>{
+  b.onclick=()=>finishBooking(b.dataset.id);
+ });
+ document.querySelectorAll(".chooseCompany").forEach(b=>{
+  b.onclick=()=>chooseCompany(b.dataset.id);
+ });
+}
+
+async function saveCompany(e){
+ e.preventDefault();
+ try{
+  const payload={
+   owner_id:currentUser.id,
+   name:$("coName").value.trim(),
+   category:$("coCategory").value.trim(),
+   phone:$("coPhone").value.trim(),
+   email:$("coEmail").value.trim(),
+   address:$("coAddress").value.trim(),
+   description:$("coDescription").value.trim(),
+   is_public:$("coPublic").checked
+  };
+  let result;
+  if(company){
+   result=await db.from("companies").update(payload).eq("id",company.id).select().single();
+  }else{
+   result=await db.from("companies").insert(payload).select().single();
   }
-
-  if (result.session) {
-    try {
-      await startApp(result.session.user);
-    } catch (error) {
-      message("authMessage", error.message, true);
-    }
-  }
-}
-async function loadCompanies() {
-  const { data, error } = await db
-    .from("companies")
-    .select("*");
-
-  if (error) throw error;
-
-  if (data.length) {
-    companyId = data[0].id;
-    $("companyName").value = data[0].name || "";
-  }
+  if(result.error)throw result.error;
+  company=result.data;
+  await loadAll();
+  $("companyLabel").textContent=company.name;
+  showPage("company");
+  message("Компания сәтті сақталды!");
+ }catch(error){message(error.message,true)}
 }
 
-async function loadAll() {
-  if (!companyId) return;
-
-  const tables = [
-    ["clients", "clients"],
-    ["employees", "employees"],
-    ["services", "services"],
-    ["bookings", "booking_requests"],
-    ["transactions", "transactions"]
-  ];
-
-  for (const [key, table] of tables) {
-    const { data: rows, error } = await db
-      .from(table)
-      .select("*")
-      .eq("company_id", companyId);
-
-    if (error) {
-      console.error(table, error.message);
-      continue;
-    }
-
-    data[key] = rows || [];
-  }
-
-  renderAll();
-}
-
-function renderAll() {
-  $("statClients").textContent = data.clients.length;
-  $("statEmployees").textContent = data.employees.length;
-  $("statServices").textContent = data.services.length;
-
-  const income = data.transactions
-    .filter(x => x.type === "income")
-    .reduce((sum, x) => sum + Number(x.amount || 0), 0);
-
-  $("statIncome").textContent = income.toLocaleString("kk-KZ") + " ₸";
-
-  renderTable("clientsTable", data.clients,
-    ["full_name", "phone", "email"]);
-
-  renderTable("employeesTable", data.employees,
-    ["full_name", "phone", "position"]);
-
-  renderTable("servicesTable", data.services,
-    ["name", "price", "duration"]);
-
-  renderTable("bookingsTable", data.bookings,
-    ["client_name", "service_name", "booking_date", "status"]);
-
-  renderTable("transactionsTable", data.transactions,
-    ["title", "amount", "type"]);
-
-  $("recentBookings").textContent =
-    data.bookings.slice(0, 5)
-      .map(x => x.client_name + " — " + (x.service_name || "Қызмет"))
-      .join(" | ") || "Бронь жоқ";
-
-  $("bookingService").innerHTML =
-    '<option value="">Қызмет таңдаңыз</option>' +
-    data.services.map(x =>
-      `<option value="${x.id}">${escapeHTML(x.name)}</option>`
-    ).join("");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function renderTable(id, rows, fields) {
-  $(id).innerHTML = rows.map(row =>
-    "<tr>" + fields.map(field =>
-      `<td>${escapeHTML(row[field])}</td>`
-    ).join("") + "</tr>"
-  ).join("");
-}
-
-function showPage(id, button) {
-  document.querySelectorAll(".page").forEach(x =>
-    x.classList.add("hidden")
-  );
-  $(id).classList.remove("hidden");
-
-  document.querySelectorAll(".nav button").forEach(x =>
-    x.classList.remove("active")
-  );
-
-  if (button) button.classList.add("active");
-
-  $("pageTitle").textContent = button
-    ? button.textContent : "Басты бет";
-}
-
-async function saveCompany() {
-  message("settingsMessage", "Бизнес сақтау үшін компания кестесінің құрылымын тексеру керек.", true);
-}
-async function loadCompanies() {
-  const { data, error } = await db
-    .from("companies")
-    .select("*");
-
-  if (error) throw error;
-
-  if (data.length) {
-    companyId = data[0].id;
-    $("companyName").value = data[0].name || "";
-  }
-}
-
-async function loadAll() {
-  if (!companyId) return;
-
-  const tables = [
-    ["clients", "clients"],
-    ["employees", "employees"],
-    ["services", "services"],
-    ["bookings", "booking_requests"],
-    ["transactions", "transactions"]
-  ];
-
-  for (const [key, table] of tables) {
-    const { data: rows, error } = await db
-      .from(table)
-      .select("*")
-      .eq("company_id", companyId);
-
-    if (error) {
-      console.error(table, error.message);
-      continue;
-    }
-
-    data[key] = rows || [];
-  }
-
-  renderAll();
-}
-
-function renderAll() {
-  $("statClients").textContent = data.clients.length;
-  $("statEmployees").textContent = data.employees.length;
-  $("statServices").textContent = data.services.length;
-
-  const income = data.transactions
-    .filter(x => x.type === "income")
-    .reduce((sum, x) => sum + Number(x.amount || 0), 0);
-
-  $("statIncome").textContent = income.toLocaleString("kk-KZ") + " ₸";
-
-  renderTable("clientsTable", data.clients,
-    ["full_name", "phone", "email"]);
-
-  renderTable("employeesTable", data.employees,
-    ["full_name", "phone", "position"]);
-
-  renderTable("servicesTable", data.services,
-    ["name", "price", "duration"]);
-
-  renderTable("bookingsTable", data.bookings,
-    ["client_name", "service_name", "booking_date", "status"]);
-
-  renderTable("transactionsTable", data.transactions,
-    ["title", "amount", "type"]);
-
-  $("recentBookings").textContent =
-    data.bookings.slice(0, 5)
-      .map(x => x.client_name + " — " + (x.service_name || "Қызмет"))
-      .join(" | ") || "Бронь жоқ";
-
-  $("bookingService").innerHTML =
-    '<option value="">Қызмет таңдаңыз</option>' +
-    data.services.map(x =>
-      `<option value="${x.id}">${escapeHTML(x.name)}</option>`
-    ).join("");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function renderTable(id, rows, fields) {
-  $(id).innerHTML = rows.map(row =>
-    "<tr>" + fields.map(field =>
-      `<td>${escapeHTML(row[field])}</td>`
-    ).join("") + "</tr>"
-  ).join("");
-}
-
-function showPage(id, button) {
-  document.querySelectorAll(".page").forEach(x =>
-    x.classList.add("hidden")
-  );
-  $(id).classList.remove("hidden");
-
-  document.querySelectorAll(".nav button").forEach(x =>
-    x.classList.remove("active")
-  );
-
-  if (button) button.classList.add("active");
-
-  $("pageTitle").textContent = button
-    ? button.textContent : "Басты бет";
-}
-
-async function saveCompany() {
-  message("settingsMessage", "Бизнес сақтау үшін компания кестесінің құрылымын тексеру керек.", true);
-}
- initializeApp();
-</script>
-</body>
-</html>
+async function saveClient(e){
+ e.preventDefault();
+ try{
+  const {error}=await db.from("clients").insert({
+   company_id:company.id,
+   full_name:$("clName").value.trim(),
+   phone:$("clPhone").value.trim(),
+   email:$("clEmail").value.trim(),
+   notes:$("clNotes").value.trim()
+  });
+  if(error)throw error;
+  await loadAll();showPage("clients");message("Кл
